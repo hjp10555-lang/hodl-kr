@@ -1,0 +1,757 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>코인 세금 계산기 | 가상자산 세금 · 2026년 12월 31일 의제취득가 — hodl.kr</title>
+    <meta name="description" content="무료 코인 세금 계산기. 가상자산 세금 250만 원 공제 후 22% 분리과세와 2026년 12월 31일 의제취득가를 반영해 예상 세액을 바로 계산하고, 12월 31일 스냅샷 체크리스트로 기록을 준비하세요." />
+    <meta name="keywords" content="코인 세금 계산기, 가상자산 세금, 2026년 12월 31일 의제취득가, 코인 양도소득세, 가상자산 과세" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="코인 세금 계산기 — hodl.kr" />
+    <meta property="og:description" content="2027년 코인 세금, 12월 31일 기록이 첫 절세입니다. 모든 기능 무료." />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+    <style>
+      :root {
+        color-scheme: light dark;
+        --bg: #f4f7fb;
+        --surface: #ffffff;
+        --surface-2: #eef3f9;
+        --ink: #0c1c33;
+        --ink-2: #43536b;
+        --ink-3: #72839c;
+        --line: #dde5f0;
+        --navy: #0a1e3c;
+        --navy-2: #10294f;
+        --accent: #00a86b;
+        --accent-ink: #00754a;
+        --accent-soft: #e2f5ec;
+        --danger: #d64545;
+        --danger-soft: #fdecec;
+        --radius: 18px;
+        --shadow: 0 10px 30px rgba(10, 30, 60, 0.08);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #081222;
+          --surface: #0e1e38;
+          --surface-2: #132845;
+          --ink: #eaf1fb;
+          --ink-2: #b3c2da;
+          --ink-3: #8195b3;
+          --line: #1e3557;
+          --navy: #0a1e3c;
+          --navy-2: #122c54;
+          --accent: #1fce8f;
+          --accent-ink: #4fe0ab;
+          --accent-soft: #0d2f26;
+          --danger: #ff7a7a;
+          --danger-soft: #3a1a1e;
+          --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+        }
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        * { transition: none !important; }
+      }
+      body {
+        margin: 0;
+        font-family: "Pretendard Variable", Pretendard, -apple-system, "Segoe UI", "Malgun Gothic", sans-serif;
+        background: var(--bg);
+        color: var(--ink);
+        line-height: 1.55;
+        -webkit-font-smoothing: antialiased;
+        padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+      }
+      button, input { font: inherit; }
+      button { cursor: pointer; }
+      .wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+
+      /* ---------- header ---------- */
+      header.site {
+        position: sticky; top: 0; z-index: 20;
+        background: color-mix(in srgb, var(--bg) 88%, transparent);
+        backdrop-filter: blur(10px);
+        border-bottom: 1px solid var(--line);
+      }
+      .site-inner { display: flex; align-items: center; justify-content: space-between; height: 56px; }
+      .brand { font-weight: 800; font-size: 20px; letter-spacing: -0.02em; color: var(--ink); text-decoration: none; }
+      .brand span { color: var(--accent); }
+      nav.site-nav { display: flex; gap: 4px; }
+      nav.site-nav a {
+        color: var(--ink-2); text-decoration: none; font-size: 14px; font-weight: 600;
+        padding: 8px 10px; border-radius: 10px; min-height: 36px; display: inline-flex; align-items: center;
+      }
+      nav.site-nav a:hover { background: var(--surface-2); color: var(--ink); }
+      @media (max-width: 560px) { nav.site-nav a:nth-child(3) { display: none; } }
+
+      /* ---------- hero ---------- */
+      .hero {
+        background: linear-gradient(150deg, var(--navy) 0%, var(--navy-2) 70%);
+        color: #eef4ff;
+        border-radius: 0 0 32px 32px;
+        padding: 52px 0 44px;
+      }
+      .badge-free {
+        display: inline-flex; align-items: center; gap: 6px;
+        background: rgba(31, 206, 143, 0.16); color: #4fe0ab;
+        border: 1px solid rgba(79, 224, 171, 0.4);
+        font-size: 13px; font-weight: 700;
+        padding: 5px 12px; border-radius: 999px;
+      }
+      .badge-free::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #4fe0ab; }
+      .hero h1 {
+        font-size: clamp(30px, 6vw, 50px); line-height: 1.22; letter-spacing: -0.03em;
+        margin: 18px 0 14px; font-weight: 800; word-break: keep-all;
+      }
+      .hero h1 em { font-style: normal; color: #4fe0ab; }
+      .hero p.lead { margin: 0 0 28px; color: #b9cbe6; font-size: clamp(15px, 2.6vw, 18px); max-width: 640px; word-break: keep-all; }
+      .hero-grid { display: grid; grid-template-columns: minmax(0,1.25fr) minmax(0,0.75fr); gap: 36px; align-items: center; }
+      @media (max-width: 820px) { .hero-grid { grid-template-columns: minmax(0,1fr); gap: 28px; } }
+      .cta-row { display: flex; gap: 10px; flex-wrap: wrap; }
+      .btn {
+        display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+        min-height: 50px; padding: 0 22px; border-radius: 14px;
+        font-weight: 700; font-size: 16px; text-decoration: none; border: 1px solid transparent;
+        transition: transform 0.12s ease, background 0.12s ease;
+      }
+      .btn:active { transform: scale(0.98); }
+      .btn-primary { background: var(--accent); color: #fff; }
+      .btn-primary:hover { background: #00925d; }
+      .btn-ghost { background: rgba(255,255,255,0.08); color: #eef4ff; border-color: rgba(255,255,255,0.25); }
+      .btn-ghost:hover { background: rgba(255,255,255,0.16); }
+
+      .countdown-card {
+        background: rgba(255, 255, 255, 0.06);
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        border-radius: var(--radius);
+        padding: 22px;
+      }
+      .countdown-card .cd-label { font-size: 13px; font-weight: 700; color: #9db4d6; letter-spacing: 0.02em; }
+      .countdown-card .cd-dday { font-size: 44px; font-weight: 800; letter-spacing: -0.03em; margin: 4px 0 2px; font-variant-numeric: tabular-nums; }
+      .countdown-card .cd-dday small { font-size: 18px; font-weight: 700; color: #9db4d6; }
+      .cd-units { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 16px; }
+      .cd-unit { background: rgba(4, 14, 30, 0.45); border-radius: 12px; padding: 10px 0 8px; text-align: center; }
+      .cd-unit b { display: block; font-size: 22px; font-variant-numeric: tabular-nums; letter-spacing: -0.01em; }
+      .cd-unit span { font-size: 11px; color: #9db4d6; font-weight: 600; }
+      .countdown-card .cd-note { margin: 14px 0 0; font-size: 13px; color: #9db4d6; word-break: keep-all; }
+
+      /* ---------- sections ---------- */
+      section.block { padding: 52px 0 8px; scroll-margin-top: 64px; }
+      .section-head { max-width: 680px; margin-bottom: 24px; }
+      .section-head h2 { font-size: clamp(24px, 4.5vw, 34px); letter-spacing: -0.025em; margin: 0 0 10px; font-weight: 800; word-break: keep-all; }
+      .section-head p { margin: 0; color: var(--ink-2); font-size: 16px; word-break: keep-all; }
+
+      .rule-grid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 14px; }
+      @media (max-width: 820px) { .rule-grid { grid-template-columns: minmax(0,1fr); } }
+      .rule-card {
+        background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+        padding: 24px; box-shadow: var(--shadow);
+      }
+      .rule-card .rule-num {
+        width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center;
+        background: var(--accent-soft); color: var(--accent-ink); font-weight: 800; font-size: 15px; margin-bottom: 14px;
+      }
+      .rule-card h3 { margin: 0 0 8px; font-size: 18px; letter-spacing: -0.02em; word-break: keep-all; }
+      .rule-card p { margin: 0; color: var(--ink-2); font-size: 15px; word-break: keep-all; }
+      .rule-card p b { color: var(--ink); }
+      .notice-line {
+        margin-top: 14px; padding: 14px 18px; border-radius: 14px;
+        background: var(--surface-2); color: var(--ink-2); font-size: 14px; word-break: keep-all;
+      }
+      .notice-line b { color: var(--ink); }
+
+      /* ---------- calculator ---------- */
+      .calc-shell {
+        background: var(--surface); border: 1px solid var(--line); border-radius: 24px;
+        box-shadow: var(--shadow); overflow: hidden;
+      }
+      .calc-body { padding: 26px; display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 30px; }
+      .calc-body > * { min-width: 0; }
+      @media (max-width: 900px) { .calc-body { grid-template-columns: minmax(0, 1fr); padding: 20px; gap: 24px; } }
+
+      .coin-row {
+        border: 1px solid var(--line); border-radius: var(--radius);
+        padding: 18px; margin-bottom: 14px; background: var(--surface);
+      }
+      .coin-row-head { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
+      .coin-name {
+        flex: 1; min-width: 0; min-height: 44px; padding: 0 14px;
+        border: 1px solid var(--line); border-radius: 12px;
+        background: var(--surface-2); color: var(--ink);
+        font-weight: 800; font-size: 16px; letter-spacing: -0.01em;
+      }
+      .coin-name:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+      .row-remove {
+        flex: none; width: 44px; height: 44px; border-radius: 12px;
+        border: 1px solid var(--line); background: var(--surface); color: var(--ink-3);
+        font-size: 18px; line-height: 1;
+      }
+      .row-remove:hover { color: var(--danger); border-color: var(--danger); }
+      .row-remove:disabled { opacity: 0.35; cursor: default; }
+      .field-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; }
+      .field { min-width: 0; }
+      @media (max-width: 520px) { .field-grid { grid-template-columns: minmax(0, 1fr); } }
+      .field label { display: block; font-size: 13px; font-weight: 700; color: var(--ink-2); margin-bottom: 6px; }
+      .field label .opt { color: var(--ink-3); font-weight: 600; }
+      .field .input-wrap { position: relative; }
+      .field input {
+        width: 100%; min-height: 48px; padding: 0 38px 0 14px;
+        border: 1px solid var(--line); border-radius: 12px;
+        background: var(--surface); color: var(--ink);
+        font-size: 16px; font-weight: 600; text-align: right; font-variant-numeric: tabular-nums;
+      }
+      .field input:focus { outline: 2px solid var(--accent); outline-offset: 1px; border-color: transparent; }
+      .field .unit {
+        position: absolute; right: 14px; top: 50%; transform: translateY(-50%);
+        color: var(--ink-3); font-size: 14px; font-weight: 600; pointer-events: none;
+      }
+      .field .hint { margin-top: 5px; font-size: 12px; color: var(--ink-3); word-break: keep-all; }
+      .row-result {
+        display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: 16px; padding-top: 14px;
+        border-top: 1px dashed var(--line); font-size: 14px; color: var(--ink-2);
+      }
+      .row-result b { color: var(--ink); font-variant-numeric: tabular-nums; }
+      .row-result .profit-pos b { color: var(--accent-ink); }
+      .row-result .profit-neg b { color: var(--danger); }
+      .applied-tag {
+        display: inline-block; font-size: 11px; font-weight: 700; vertical-align: 1px;
+        background: var(--accent-soft); color: var(--accent-ink);
+        padding: 2px 7px; border-radius: 999px; margin-left: 6px;
+      }
+      .add-row-btn {
+        width: 100%; min-height: 52px; border-radius: 14px;
+        border: 1.5px dashed var(--line); background: transparent;
+        color: var(--ink-2); font-weight: 700; font-size: 15px;
+      }
+      .add-row-btn:hover { border-color: var(--accent); color: var(--accent-ink); }
+      .calc-how { margin-top: 16px; font-size: 13px; color: var(--ink-3); word-break: keep-all; }
+      .calc-how b { color: var(--ink-2); }
+
+      .summary {
+        background: var(--navy); color: #eef4ff; border-radius: var(--radius);
+        padding: 24px; align-self: start; position: sticky; top: 76px;
+      }
+      @media (max-width: 900px) { .summary { position: static; } }
+      .summary h3 { margin: 0 0 18px; font-size: 16px; font-weight: 800; letter-spacing: -0.01em; }
+      .sum-line { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 9px 0; font-size: 14px; color: #b9cbe6; }
+      .sum-line b { color: #eef4ff; font-variant-numeric: tabular-nums; font-size: 15px; white-space: nowrap; }
+      .sum-line.neg b { color: #ff9d9d; }
+      .sum-divider { border-top: 1px solid rgba(255,255,255,0.16); margin: 8px 0; }
+      .sum-total-label { font-size: 13px; font-weight: 700; color: #9db4d6; margin-top: 14px; }
+      .sum-total { font-size: clamp(34px, 6vw, 42px); font-weight: 800; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; line-height: 1.15; }
+      .sum-total small { font-size: 18px; font-weight: 700; color: #9db4d6; }
+      .sum-note { margin: 12px 0 0; font-size: 13px; color: #9db4d6; word-break: keep-all; }
+      .sum-note strong { color: #4fe0ab; }
+
+      /* ad slots: structure only, intentionally invisible until ads are placed */
+      .ad-slot { height: 0; overflow: hidden; }
+
+      /* ---------- checklist ---------- */
+      .check-shell {
+        background: var(--surface); border: 1px solid var(--line); border-radius: 24px;
+        box-shadow: var(--shadow); padding: 26px;
+      }
+      @media (max-width: 640px) { .check-shell { padding: 20px; } }
+      .progress-row { display: flex; align-items: center; gap: 14px; margin-bottom: 20px; }
+      .progress-track { flex: 1; height: 10px; border-radius: 999px; background: var(--surface-2); overflow: hidden; }
+      .progress-fill { height: 100%; width: 0%; background: var(--accent); border-radius: 999px; transition: width 0.3s ease; }
+      .progress-text { font-weight: 800; font-size: 15px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+      .check-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+      .check-item label {
+        display: flex; gap: 14px; align-items: flex-start; cursor: pointer;
+        border: 1px solid var(--line); border-radius: var(--radius); padding: 18px;
+        transition: border-color 0.15s ease, background 0.15s ease;
+      }
+      .check-item label:hover { border-color: var(--accent); }
+      .check-item input[type="checkbox"] {
+        appearance: none; flex: none; width: 26px; height: 26px; margin: 1px 0 0;
+        border: 2px solid var(--line); border-radius: 8px; background: var(--surface);
+        display: grid; place-items: center; cursor: pointer;
+      }
+      .check-item input[type="checkbox"]:checked { background: var(--accent); border-color: var(--accent); }
+      .check-item input[type="checkbox"]:checked::after {
+        content: ""; width: 12px; height: 7px;
+        border-left: 3px solid #fff; border-bottom: 3px solid #fff;
+        transform: rotate(-45deg) translate(1px, -1px);
+      }
+      .check-item input[type="checkbox"]:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+      .check-text { min-width: 0; }
+      .check-text .step { font-size: 12px; font-weight: 800; color: var(--accent-ink); letter-spacing: 0.04em; }
+      .check-text h3 { margin: 2px 0 4px; font-size: 16px; letter-spacing: -0.015em; word-break: keep-all; }
+      .check-text p { margin: 0; font-size: 14px; color: var(--ink-2); word-break: keep-all; }
+      .check-item.done label { background: var(--accent-soft); border-color: transparent; }
+      .check-item.done h3 { color: var(--ink-2); text-decoration: line-through; text-decoration-thickness: 1.5px; }
+      .check-done-msg { display: none; margin-top: 16px; padding: 14px 18px; border-radius: 14px; background: var(--accent-soft); color: var(--accent-ink); font-weight: 700; font-size: 15px; word-break: keep-all; }
+      .check-done-msg.show { display: block; }
+
+      /* ---------- coming soon ---------- */
+      .soon-grid { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 14px; }
+      @media (max-width: 900px) { .soon-grid { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+      @media (max-width: 520px) { .soon-grid { grid-template-columns: minmax(0,1fr); } }
+      .soon-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; }
+      .soon-card .soon-tag {
+        display: inline-block; font-size: 11px; font-weight: 800; letter-spacing: 0.03em;
+        color: var(--accent-ink); background: var(--accent-soft);
+        padding: 3px 9px; border-radius: 999px; margin-bottom: 12px;
+      }
+      .soon-card h3 { margin: 0 0 6px; font-size: 16px; letter-spacing: -0.015em; word-break: keep-all; }
+      .soon-card p { margin: 0; font-size: 14px; color: var(--ink-2); word-break: keep-all; }
+
+      /* ---------- footer ---------- */
+      footer.site { margin-top: 64px; border-top: 1px solid var(--line); padding: 36px 0 48px; }
+      footer.site .foot-brand { font-weight: 800; font-size: 18px; margin-bottom: 14px; }
+      footer.site .foot-brand span { color: var(--accent); }
+      footer.site p { margin: 0 0 8px; font-size: 13px; color: var(--ink-3); max-width: 760px; word-break: keep-all; }
+      footer.site p b { color: var(--ink-2); }
+    </style>
+  </head>
+  <body>
+    <header class="site">
+      <div class="wrap site-inner">
+        <a class="brand" href="#top">hodl<span>.kr</span></a>
+        <nav class="site-nav" aria-label="주요 섹션">
+          <a href="#calculator">세금 계산기</a>
+          <a href="#checklist">12/31 체크리스트</a>
+          <a href="#coming">준비 중인 기능</a>
+        </nav>
+      </div>
+    </header>
+
+    <div class="hero" id="top">
+      <div class="wrap hero-grid">
+        <div>
+          <span class="badge-free">모든 기능 무료</span>
+          <h1>2027년 코인 세금,<br /><em>12월 31일 기록</em>이 첫 절세입니다</h1>
+          <p class="lead">
+            2027년 이전부터 보유한 코인은 2026년 12월 31일 시가를 취득가로 인정받을 수 있습니다.
+            그날의 기록이 있느냐 없느냐가 세금을 바꿉니다. 지금 예상 세액을 계산하고, 스냅샷 준비를 시작하세요.
+          </p>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="#calculator">예상 세액 계산하기</a>
+            <a class="btn btn-ghost" href="#checklist">스냅샷 체크리스트</a>
+          </div>
+        </div>
+        <div class="countdown-card" aria-label="2026년 12월 31일까지 남은 시간">
+          <div class="cd-label">의제취득가 기준일 · 2026년 12월 31일</div>
+          <div class="cd-dday" id="cd-dday">D-—</div>
+          <div class="cd-units">
+            <div class="cd-unit"><b id="cd-days">—</b><span>일</span></div>
+            <div class="cd-unit"><b id="cd-hours">—</b><span>시간</span></div>
+            <div class="cd-unit"><b id="cd-mins">—</b><span>분</span></div>
+            <div class="cd-unit"><b id="cd-secs">—</b><span>초</span></div>
+          </div>
+          <p class="cd-note" id="cd-note">기준일 자정까지 남은 시간입니다. 보유 수량과 시가 기록은 그날 안에 남겨야 합니다.</p>
+        </div>
+      </div>
+    </div>
+
+    <main class="wrap">
+      <!-- 과세 규칙 -->
+      <section class="block" aria-labelledby="rules-title">
+        <div class="section-head">
+          <h2 id="rules-title">코인 세금, 핵심 규칙 세 가지</h2>
+          <p>복잡해 보이지만 구조는 단순합니다. 언제부터, 얼마를 공제하고, 취득가를 어떻게 인정하는지가 전부입니다.</p>
+        </div>
+        <div class="rule-grid">
+          <article class="rule-card">
+            <div class="rule-num">1</div>
+            <h3>2027년 1월 1일부터 과세 시작 예정</h3>
+            <p><b>2027년 1월 1일 이후 양도·대여한 분</b>부터 가상자산 소득에 세금이 부과될 예정입니다. 그 전에 판 코인은 과세 대상이 아닙니다.</p>
+          </article>
+          <article class="rule-card">
+            <div class="rule-num">2</div>
+            <h3>연 250만 원 공제 후 22% 분리과세</h3>
+            <p>한 해 순이익에서 <b>250만 원을 공제</b>한 금액에 <b>22%</b>(소득세 20% + 지방소득세 2%)를 적용합니다. 다른 소득과 합산하지 않는 분리과세입니다.</p>
+          </article>
+          <article class="rule-card">
+            <div class="rule-num">3</div>
+            <h3>2026년 12월 31일 의제취득가</h3>
+            <p>2027년 이전 보유분은 취득가액을 <b>실제 취득가액과 2026년 12월 31일 시가 중 큰 금액</b>으로 인정합니다. 오래전 싸게 산 코인일수록 이 기록이 중요합니다.</p>
+          </article>
+        </div>
+        <p class="notice-line">
+          <b>알려드립니다.</b> 위 내용은 현재 법령과 정부 발표를 기준으로 한 시행 예정안입니다.
+          시행 시기와 세부 내용은 입법에 따라 바뀔 수 있으니, 신고 전 최신 법령을 확인하세요.
+        </p>
+      </section>
+
+      <!-- 계산기 -->
+      <section class="block" id="calculator" aria-labelledby="calc-title">
+        <div class="section-head">
+          <h2 id="calc-title">코인 세금 계산기</h2>
+          <p>코인별로 매도 금액과 취득 정보를 넣으면 예상 세액이 바로 계산됩니다. 입력한 숫자는 이 브라우저 안에서만 처리됩니다.</p>
+        </div>
+        <div class="calc-shell">
+          <div class="calc-body">
+            <div>
+              <div id="coin-rows"></div>
+              <button type="button" class="add-row-btn" id="add-row">+ 코인 추가하기</button>
+              <p class="calc-how">
+                <b>계산 방식</b> · 인정 취득가 = 실제 취득가와 2026-12-31 시가 중 큰 금액 ·
+                코인별 손익 = 매도 금액 − 인정 취득가 − 필요경비 · 전체 손익을 통산한 뒤 250만 원을 공제하고 22%를 적용합니다.
+                2027년 이후에 산 코인은 12/31 시가를 비워 두세요.
+              </p>
+            </div>
+            <aside class="summary" aria-label="예상 세액 요약" aria-live="polite">
+              <h3>예상 세액 요약</h3>
+              <div class="sum-line"><span>전체 순이익 (손익통산)</span><b id="sum-profit">0원</b></div>
+              <div class="sum-line"><span>기본공제 (연 250만 원)</span><b id="sum-deduction">0원</b></div>
+              <div class="sum-divider"></div>
+              <div class="sum-line"><span>과세표준</span><b id="sum-base">0원</b></div>
+              <div class="sum-line"><span>소득세 (20%)</span><b id="sum-income-tax">0원</b></div>
+              <div class="sum-line"><span>지방소득세 (2%)</span><b id="sum-local-tax">0원</b></div>
+              <div class="sum-total-label">예상 세액 합계</div>
+              <div class="sum-total"><span id="sum-total">0</span><small> 원</small></div>
+              <p class="sum-note" id="sum-note"></p>
+            </aside>
+          </div>
+        </div>
+        <!-- 광고 슬롯: 트래픽이 쌓인 뒤 이 자리에 광고를 배치합니다 -->
+        <div class="ad-slot" id="ad-slot-after-calculator" aria-hidden="true"></div>
+      </section>
+
+      <!-- 체크리스트 -->
+      <section class="block" id="checklist" aria-labelledby="check-title">
+        <div class="section-head">
+          <h2 id="check-title">2026년 12월 31일 스냅샷 체크리스트</h2>
+          <p>의제취득가를 인정받으려면 기준일 시점의 보유 기록이 필요합니다. 다섯 단계를 하나씩 끝내 두세요. 체크 상태는 이 기기에 저장됩니다.</p>
+        </div>
+        <div class="check-shell">
+          <div class="progress-row">
+            <div class="progress-track" role="progressbar" aria-label="체크리스트 진행률" aria-valuemin="0" aria-valuemax="5" aria-valuenow="0" id="progress-bar">
+              <div class="progress-fill" id="progress-fill"></div>
+            </div>
+            <div class="progress-text" id="progress-text">0 / 5 완료</div>
+          </div>
+          <ul class="check-list" id="check-list"></ul>
+          <p class="check-done-msg" id="check-done-msg">다섯 단계를 모두 마쳤습니다. 기준일 기록이 준비됐으니, 이제 2027년 매도 시점에 이 자료로 취득가를 증명할 수 있습니다.</p>
+        </div>
+        <!-- 광고 슬롯: 섹션 사이 배치용 -->
+        <div class="ad-slot" id="ad-slot-between-sections" aria-hidden="true"></div>
+      </section>
+
+      <!-- 준비 중인 기능 -->
+      <section class="block" id="coming" aria-labelledby="coming-title">
+        <div class="section-head">
+          <h2 id="coming-title">무료로 준비 중인 기능</h2>
+          <p>계산기 다음으로 만들 기능들입니다. 전부 무료로 제공할 예정입니다.</p>
+        </div>
+        <div class="soon-grid">
+          <article class="soon-card">
+            <span class="soon-tag">준비 중 · 무료</span>
+            <h3>코인별 손익표</h3>
+            <p>보유 코인마다 인정 취득가와 현재 손익을 한눈에 보는 표를 제공합니다.</p>
+          </article>
+          <article class="soon-card">
+            <span class="soon-tag">준비 중 · 무료</span>
+            <h3>거래소 연동 자동 계산</h3>
+            <p>거래내역 파일을 올리면 코인별 손익과 예상 세액을 자동으로 계산합니다.</p>
+          </article>
+          <article class="soon-card">
+            <span class="soon-tag">준비 중 · 무료</span>
+            <h3>신고용 엑셀 리포트</h3>
+            <p>신고 시즌에 그대로 쓸 수 있는 양식으로 계산 결과를 내려받을 수 있습니다.</p>
+          </article>
+          <article class="soon-card">
+            <span class="soon-tag">준비 중 · 무료</span>
+            <h3>세금 일정 알림</h3>
+            <p>기준일, 신고 기간 같은 중요한 날짜를 놓치지 않도록 알려드립니다.</p>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site">
+      <div class="wrap">
+        <div class="foot-brand">hodl<span>.kr</span></div>
+        <p><b>본 계산기는 참고용 정보 제공 도구이며 세무 자문이 아닙니다.</b> 계산 결과는 입력값과 시행 예정 규칙을 바탕으로 한 추정치로, 실제 신고 세액과 다를 수 있습니다. 중요한 의사결정 전에는 세무 전문가와 상담하세요.</p>
+        <p>모든 계산은 사용자의 브라우저 안에서만 처리되며, 입력한 자산 정보는 서버로 전송되지 않습니다.</p>
+        <p>가상자산 과세의 시행 시기와 세부 내용은 입법에 따라 바뀔 수 있습니다.</p>
+      </div>
+    </footer>
+
+    <script>
+      (function () {
+        "use strict";
+
+        /* ---------- helpers ---------- */
+        function fmt(n) {
+          var sign = n < 0 ? "-" : "";
+          return sign + Math.abs(Math.round(n)).toLocaleString("ko-KR");
+        }
+        function fmtWon(n) { return fmt(n) + "원"; }
+        function parseAmount(str) {
+          var digits = String(str == null ? "" : str).replace(/[^0-9]/g, "");
+          if (!digits) return 0;
+          var n = parseInt(digits, 10);
+          return isNaN(n) ? 0 : n;
+        }
+        function el(id) { return document.getElementById(id); }
+
+        /* ---------- countdown to 2026-12-31 23:59:59 KST ---------- */
+        var TARGET = new Date("2026-12-31T23:59:59+09:00").getTime();
+        function pad(n) { return String(n).padStart(2, "0"); }
+        function tickCountdown() {
+          var now = Date.now();
+          var diff = TARGET - now;
+          if (diff <= 0) {
+            el("cd-dday").innerHTML = "기준일 경과";
+            el("cd-days").textContent = "0";
+            el("cd-hours").textContent = "00";
+            el("cd-mins").textContent = "00";
+            el("cd-secs").textContent = "00";
+            el("cd-note").textContent = "2026년 12월 31일이 지났습니다. 보유했던 기록과 거래내역 원본을 잘 보관해 두세요.";
+            return;
+          }
+          var totalSec = Math.floor(diff / 1000);
+          var days = Math.floor(totalSec / 86400);
+          var hours = Math.floor((totalSec % 86400) / 3600);
+          var mins = Math.floor((totalSec % 3600) / 60);
+          var secs = totalSec % 60;
+          el("cd-dday").innerHTML = "D-" + days + " <small>2026.12.31까지</small>";
+          el("cd-days").textContent = days;
+          el("cd-hours").textContent = pad(hours);
+          el("cd-mins").textContent = pad(mins);
+          el("cd-secs").textContent = pad(secs);
+        }
+        tickCountdown();
+        setInterval(tickCountdown, 1000);
+
+        /* ---------- calculator ---------- */
+        var DEDUCTION = 2500000;
+        var rowsWrap = el("coin-rows");
+        var rowSeq = 0;
+
+        var FIELD_DEFS = [
+          { key: "sell", label: "매도 금액", hint: "2027년 이후 팔았거나 팔 예정인 총액" },
+          { key: "cost", label: "실제 취득가", hint: "처음 살 때 낸 총액" },
+          { key: "snapshot", label: "2026-12-31 시가", optional: true, hint: "기준일 보유분 평가액 · 없으면 비워 두세요" },
+          { key: "fee", label: "필요경비", optional: true, hint: "거래 수수료 등" }
+        ];
+
+        function createRow(data) {
+          rowSeq += 1;
+          var id = rowSeq;
+          var row = document.createElement("div");
+          row.className = "coin-row";
+          row.dataset.rowId = id;
+
+          var head = document.createElement("div");
+          head.className = "coin-row-head";
+          var nameInput = document.createElement("input");
+          nameInput.className = "coin-name";
+          nameInput.type = "text";
+          nameInput.value = data.name || "";
+          nameInput.placeholder = "코인 이름 (예: 비트코인)";
+          nameInput.setAttribute("aria-label", "코인 이름");
+          var removeBtn = document.createElement("button");
+          removeBtn.type = "button";
+          removeBtn.className = "row-remove";
+          removeBtn.textContent = "×";
+          removeBtn.setAttribute("aria-label", "이 코인 행 삭제");
+          removeBtn.addEventListener("click", function () {
+            row.remove();
+            refreshRemoveButtons();
+            recalc();
+          });
+          head.appendChild(nameInput);
+          head.appendChild(removeBtn);
+          row.appendChild(head);
+
+          var grid = document.createElement("div");
+          grid.className = "field-grid";
+          FIELD_DEFS.forEach(function (def) {
+            var field = document.createElement("div");
+            field.className = "field";
+            var label = document.createElement("label");
+            label.htmlFor = "f-" + id + "-" + def.key;
+            label.innerHTML = def.label + (def.optional ? ' <span class="opt">(선택)</span>' : "");
+            var wrap = document.createElement("div");
+            wrap.className = "input-wrap";
+            var input = document.createElement("input");
+            input.id = "f-" + id + "-" + def.key;
+            input.type = "text";
+            input.inputMode = "numeric";
+            input.autocomplete = "off";
+            input.dataset.key = def.key;
+            input.placeholder = "0";
+            var initial = data[def.key] || 0;
+            input.value = initial ? fmt(initial) : "";
+            input.addEventListener("input", function () {
+              var raw = input.value.replace(/[^0-9]/g, "");
+              input.value = raw ? fmt(parseInt(raw, 10)) : "";
+              recalc();
+            });
+            var unit = document.createElement("span");
+            unit.className = "unit";
+            unit.textContent = "원";
+            wrap.appendChild(input);
+            wrap.appendChild(unit);
+            var hint = document.createElement("div");
+            hint.className = "hint";
+            hint.textContent = def.hint;
+            field.appendChild(label);
+            field.appendChild(wrap);
+            field.appendChild(hint);
+            grid.appendChild(field);
+          });
+          row.appendChild(grid);
+
+          var result = document.createElement("div");
+          result.className = "row-result";
+          result.innerHTML =
+            '<span>인정 취득가 <b data-out="recognized">0원</b><span class="applied-tag" data-out="tag" hidden>12/31 시가 적용</span></span>' +
+            '<span data-out="profit-wrap">코인 손익 <b data-out="profit">0원</b></span>';
+          row.appendChild(result);
+
+          rowsWrap.appendChild(row);
+          refreshRemoveButtons();
+          return row;
+        }
+
+        function refreshRemoveButtons() {
+          var rows = rowsWrap.querySelectorAll(".coin-row");
+          rows.forEach(function (row) {
+            row.querySelector(".row-remove").disabled = rows.length <= 1;
+          });
+        }
+
+        function readRow(row) {
+          var values = {};
+          row.querySelectorAll("input[data-key]").forEach(function (input) {
+            values[input.dataset.key] = parseAmount(input.value);
+          });
+          return values;
+        }
+
+        function recalc() {
+          var totalProfit = 0;
+          rowsWrap.querySelectorAll(".coin-row").forEach(function (row) {
+            var v = readRow(row);
+            var recognized = Math.max(v.cost, v.snapshot);
+            var profit = v.sell - recognized - v.fee;
+            totalProfit += profit;
+            row.querySelector('[data-out="recognized"]').textContent = fmtWon(recognized);
+            var tag = row.querySelector('[data-out="tag"]');
+            tag.hidden = !(v.snapshot > v.cost && v.snapshot > 0);
+            var profitWrap = row.querySelector('[data-out="profit-wrap"]');
+            profitWrap.className = profit > 0 ? "profit-pos" : profit < 0 ? "profit-neg" : "";
+            row.querySelector('[data-out="profit"]').textContent =
+              (profit > 0 ? "+" : "") + fmtWon(profit);
+          });
+
+          var deduction = totalProfit > 0 ? Math.min(DEDUCTION, totalProfit) : 0;
+          var base = Math.max(0, totalProfit - DEDUCTION);
+          var incomeTax = Math.round(base * 0.2);
+          var localTax = Math.round(base * 0.02);
+          var totalTax = incomeTax + localTax;
+
+          var profitEl = el("sum-profit");
+          profitEl.textContent = (totalProfit > 0 ? "+" : "") + fmtWon(totalProfit);
+          profitEl.parentElement.classList.toggle("neg", totalProfit < 0);
+          el("sum-deduction").textContent = deduction ? "-" + fmtWon(deduction) : "0원";
+          el("sum-base").textContent = fmtWon(base);
+          el("sum-income-tax").textContent = fmtWon(incomeTax);
+          el("sum-local-tax").textContent = fmtWon(localTax);
+          el("sum-total").textContent = fmt(totalTax);
+
+          var note = el("sum-note");
+          if (totalProfit <= 0) {
+            note.innerHTML = "순이익이 없어 예상 세액은 <strong>0원</strong>입니다. 손실은 같은 해 이익과 통산됩니다.";
+          } else if (base === 0) {
+            note.innerHTML = "순이익이 연 250만 원 공제 범위 안이라 예상 세액은 <strong>0원</strong>입니다.";
+          } else {
+            note.innerHTML = "과세표준 " + fmtWon(base) + "에 22%를 적용한 추정치입니다. 실제 신고 세액과 다를 수 있습니다.";
+          }
+        }
+
+        /* 기본 예시: 순이익 1,000만 원 → 세금 165만 원 */
+        createRow({ name: "비트코인 (예시)", sell: 30000000, cost: 15000000, snapshot: 20000000, fee: 0 });
+        recalc();
+
+        el("add-row").addEventListener("click", function () {
+          var row = createRow({ name: "" });
+          recalc();
+          var nameInput = row.querySelector(".coin-name");
+          nameInput.focus();
+          row.scrollIntoView({ behavior: "smooth", block: "center" });
+        });
+
+        /* ---------- checklist (localStorage) ---------- */
+        var CHECK_ITEMS = [
+          {
+            title: "거래소 거래내역 전체 다운로드 · 원본 보관",
+            desc: "이용 중인 모든 거래소에서 가입 이후 전체 거래내역을 내려받아 원본 파일 그대로 보관하세요. 나중에 취득가를 증명할 가장 확실한 자료입니다."
+          },
+          {
+            title: "2026-12-31 보유 코인별 수량 · 시가 기록",
+            desc: "기준일 자정에 보유한 코인마다 수량과 그날의 시가(원화 평가액)를 기록하세요. 의제취득가 산정의 근거가 됩니다."
+          },
+          {
+            title: "개인 지갑 · 해외 거래소 보유분 기록",
+            desc: "국내 거래소 밖, 개인 지갑과 해외 거래소에 있는 코인도 빠짐없이 수량과 시가를 남기세요. 기록이 없으면 인정받기 어렵습니다."
+          },
+          {
+            title: "취득가액 증빙 없는 코인 표시",
+            desc: "언제 얼마에 샀는지 증빙이 없는 코인을 따로 표시해 두세요. 12/31 시가 기록이 특히 중요한 코인들입니다."
+          },
+          {
+            title: "스테이킹 · 에어드롭 수령 내역 분리 기록",
+            desc: "스테이킹 보상과 에어드롭으로 받은 코인은 매수분과 분리해 수령 시점과 수량을 기록하세요. 과세 방식이 다를 수 있습니다."
+          }
+        ];
+        var STORAGE_KEY = "hodl-kr-snapshot-checklist-v1";
+        var saved = [];
+        try {
+          var rawSaved = window.localStorage.getItem(STORAGE_KEY);
+          if (rawSaved) saved = JSON.parse(rawSaved) || [];
+        } catch (e) { saved = []; }
+
+        var listEl = el("check-list");
+        CHECK_ITEMS.forEach(function (item, idx) {
+          var li = document.createElement("li");
+          li.className = "check-item";
+          var label = document.createElement("label");
+          var checkbox = document.createElement("input");
+          checkbox.type = "checkbox";
+          checkbox.checked = saved.indexOf(idx) !== -1;
+          checkbox.setAttribute("aria-label", item.title);
+          var text = document.createElement("div");
+          text.className = "check-text";
+          text.innerHTML =
+            '<div class="step">STEP ' + (idx + 1) + "</div>" +
+            "<h3></h3><p></p>";
+          text.querySelector("h3").textContent = item.title;
+          text.querySelector("p").textContent = item.desc;
+          label.appendChild(checkbox);
+          label.appendChild(text);
+          li.appendChild(label);
+          listEl.appendChild(li);
+          checkbox.addEventListener("change", updateChecklist);
+        });
+
+        function updateChecklist() {
+          var boxes = listEl.querySelectorAll('input[type="checkbox"]');
+          var doneIdx = [];
+          boxes.forEach(function (box, idx) {
+            box.closest(".check-item").classList.toggle("done", box.checked);
+            if (box.checked) doneIdx.push(idx);
+          });
+          var done = doneIdx.length;
+          el("progress-fill").style.width = (done / CHECK_ITEMS.length * 100) + "%";
+          el("progress-text").textContent = done + " / " + CHECK_ITEMS.length + " 완료";
+          el("progress-bar").setAttribute("aria-valuenow", done);
+          el("check-done-msg").classList.toggle("show", done === CHECK_ITEMS.length);
+          try {
+            window.localStorage.setItem(STORAGE_KEY, JSON.stringify(doneIdx));
+          } catch (e) { /* 저장 불가 환경에서는 조용히 무시 */ }
+        }
+        updateChecklist();
+      })();
+    </script>
+  </body>
+</html>
