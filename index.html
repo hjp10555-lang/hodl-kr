@@ -5,12 +5,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
     <link rel="icon" href="data:," />
-    <title>호들코리아 코인 세금 계산기 | 가상자산 세금 · 2028년 12월 31일 의제취득가 — hodl.kr</title>
-    <meta name="description" content="호들코리아(hodl.kr) 무료 코인 세금 계산기. 가상자산 세금 250만 원 공제 후 22% 분리과세와 2028년 12월 31일 의제취득가를 반영해 예상 세액을 바로 계산하고, 12월 31일 스냅샷 체크리스트로 기록을 준비하세요." />
-    <meta name="keywords" content="코인 세금 계산기, 가상자산 세금, 2028년 12월 31일 의제취득가, 코인 양도소득세, 가상자산 과세" />
+    <title>호들계산기 — 물타기·수익률·김프·코인 세금 계산기 모음 | hodl.kr</title>
+    <meta name="description" content="호들계산기(hodl.kr)는 코인 투자자를 위한 무료 계산기 모음입니다. 물타기 계산기, 수익률·본전 계산기, 실시간 김프 계산기, 코인 세금 계산기를 가입 없이 바로 사용하세요." />
+    <meta name="keywords" content="물타기 계산기, 수익률 계산기, 김프 계산기, 코인 세금 계산기, 평단 계산기, 코인 계산기" />
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="호들코리아 코인 세금 계산기 — hodl.kr" />
-    <meta property="og:description" content="2029년 코인 세금, 12월 31일 기록이 첫 절세입니다. 모든 기능 무료." />
+    <meta property="og:title" content="호들계산기 — 코인 투자자 계산기 모음 | hodl.kr" />
+    <meta property="og:description" content="물타기·수익률·김프·코인 세금, 필요한 계산은 여기서 끝. 모든 기능 무료." />
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
     <style>
       :root {
@@ -363,6 +363,40 @@
       footer.site .foot-brand small { color: var(--accent); font-size: 13px; font-weight: 700; }
       footer.site p { margin: 0 0 8px; font-size: 13px; color: var(--ink-3); max-width: 760px; word-break: keep-all; }
       footer.site p b { color: var(--ink-2); }
+    
+      /* ---------- 도구 허브 · 개별 도구 ---------- */
+      .tool-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 14px; }
+      @media (max-width: 720px) { .tool-grid { grid-template-columns: minmax(0,1fr); } }
+      a.tool-link-card { display: block; text-decoration: none; color: inherit; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; box-shadow: var(--shadow); transition: border-color 0.15s ease, transform 0.12s ease; }
+      a.tool-link-card:hover { border-color: var(--accent); }
+      a.tool-link-card:active { transform: scale(0.99); }
+      .tool-link-card .tool-icon { width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; background: var(--accent-soft); color: var(--accent-ink); font-weight: 800; font-size: 17px; margin-bottom: 14px; }
+      .tool-link-card h3 { margin: 0 0 6px; font-size: 19px; letter-spacing: -0.02em; word-break: keep-all; }
+      .tool-link-card p { margin: 0; font-size: 14px; color: var(--ink-2); word-break: keep-all; }
+      .tool-link-card .soon-go { display: inline-block; margin-top: 14px; font-size: 14px; font-weight: 700; color: var(--accent-ink); }
+      .page-hero { padding: 44px 0 8px; }
+      .page-hero h1 { font-size: clamp(28px, 5.5vw, 42px); letter-spacing: -0.03em; margin: 0 0 10px; font-weight: 800; word-break: keep-all; }
+      .page-hero p { margin: 0; color: var(--ink-2); font-size: 16px; max-width: 680px; word-break: keep-all; }
+      .result-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 12px; margin-top: 18px; }
+      @media (max-width: 560px) { .result-grid { grid-template-columns: minmax(0,1fr); } }
+      .result-box { background: var(--surface-2); border-radius: 14px; padding: 16px 18px; }
+      .result-box .r-label { font-size: 13px; font-weight: 700; color: var(--ink-2); margin-bottom: 4px; }
+      .result-box .r-value { font-size: 24px; font-weight: 800; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; word-break: break-all; }
+      .result-box .r-value.pos { color: var(--accent-ink); }
+      .result-box .r-value.neg { color: var(--danger); }
+      .result-box .r-sub { font-size: 13px; color: var(--ink-3); margin-top: 2px; word-break: keep-all; }
+      .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 14px; }
+      @media (max-width: 560px) { .form-grid { grid-template-columns: minmax(0,1fr); } }
+      .form-section-title { font-size: 15px; font-weight: 800; margin: 22px 0 12px; letter-spacing: -0.01em; }
+      .form-section-title:first-child { margin-top: 0; }
+      .status-line { font-size: 13px; color: var(--ink-3); margin-top: 12px; word-break: keep-all; }
+      .status-line.err { color: var(--danger); font-weight: 600; }
+      td.kimchi-pos { color: var(--danger); font-weight: 800; }
+      td.kimchi-neg { color: var(--accent-ink); font-weight: 800; }
+      .other-tools { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+      .other-tools a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface); color: var(--ink-2); font-weight: 700; font-size: 14px; text-decoration: none; }
+      .other-tools a:hover { border-color: var(--accent); color: var(--accent-ink); }
+      @media (max-width: 720px) { nav.site-nav a { padding: 8px 6px; font-size: 13px; } nav.site-nav a:nth-child(3) { display: inline-flex; } }
     </style>
   <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-6487DKXGX7"></script>
@@ -376,31 +410,31 @@
   <body>
     <header class="site">
       <div class="wrap site-inner">
-        <a class="brand" href="#top">호들코리아 <small>hodl.kr</small></a>
-        <nav class="site-nav" aria-label="주요 섹션">
-          <a href="#calculator">세금 계산기</a>
-          <a href="#checklist">12/31 체크리스트</a>
-          <a href="#features">무료 기능</a>
+        <a class="brand" href="/">호들계산기 <small>hodl.kr</small></a>
+        <nav class="site-nav" aria-label="도구 메뉴">
+          <a href="/average.html">물타기</a>
+          <a href="/profit.html">수익률</a>
+          <a href="/kimchi.html">김프</a>
+          <a href="/tax.html">코인 세금</a>
         </nav>
       </div>
     </header>
-
     <div class="hero" id="top">
       <div class="wrap hero-grid">
         <div>
           <span class="badge-free">모든 기능 무료</span>
-          <h1>2029년 코인 세금,<br /><em>12월 31일 기록</em>이 첫 절세입니다</h1>
+          <h1>코인 투자 계산,<br /><em>호들계산기</em>에서 끝내세요</h1>
           <p class="lead">
-            2029년 이전부터 보유한 코인은 2028년 12월 31일 시가를 취득가로 인정받을 수 있습니다.
-            그날의 기록이 있느냐 없느냐가 세금을 바꿉니다. 지금 예상 세액을 계산하고, 스냅샷 준비를 시작하세요.
+            물타기 평단부터 수익률, 실시간 김프, 2029년 코인 세금까지.
+            가입 없이, 입력한 숫자는 브라우저 안에서만 처리됩니다.
           </p>
           <div class="cta-row">
-            <a class="btn btn-primary" href="#calculator">예상 세액 계산하기</a>
-            <a class="btn btn-ghost" href="#checklist">스냅샷 체크리스트</a>
+            <a class="btn btn-primary" href="/average.html">물타기 계산하기</a>
+            <a class="btn btn-ghost" href="/kimchi.html">실시간 김프 보기</a>
           </div>
         </div>
         <div class="countdown-card" aria-label="2028년 12월 31일까지 남은 시간">
-          <div class="cd-label">의제취득가 기준일 · 2028년 12월 31일</div>
+          <div class="cd-label">코인 세금 의제취득가 기준일 · 2028년 12월 31일</div>
           <div class="cd-dday" id="cd-dday">D-—</div>
           <div class="cd-units">
             <div class="cd-unit"><b id="cd-days">—</b><span>일</span></div>
@@ -408,208 +442,88 @@
             <div class="cd-unit"><b id="cd-mins">—</b><span>분</span></div>
             <div class="cd-unit"><b id="cd-secs">—</b><span>초</span></div>
           </div>
-          <p class="cd-note" id="cd-note">기준일 자정까지 남은 시간입니다. 보유 수량과 시가 기록은 그날 안에 남겨야 합니다.</p>
+          <p class="cd-note">2029년 과세 시행 전, 기준일 기록이 첫 절세입니다. <a href="/tax.html" style="color:#4fe0ab;font-weight:700">코인 세금 계산기 열기 →</a></p>
         </div>
       </div>
     </div>
 
     <main class="wrap">
-      <!-- 과세 규칙 -->
-      <section class="block" aria-labelledby="rules-title">
+      <section class="block" aria-labelledby="tools-title">
         <div class="section-head">
-          <h2 id="rules-title">코인 세금, 핵심 규칙 세 가지</h2>
-          <p>복잡해 보이지만 구조는 단순합니다. 언제부터, 얼마를 공제하고, 취득가를 어떻게 인정하는지가 전부입니다.</p>
+          <h2 id="tools-title">계산기 모음</h2>
+          <p>필요한 도구를 골라 바로 계산하세요. 전부 무료이고 가입이 필요 없습니다.</p>
         </div>
-        <div class="rule-grid">
-          <article class="rule-card">
-            <div class="rule-num">1</div>
-            <h3>2029년 1월 1일부터 과세 시작 예정</h3>
-            <p><b>2029년 1월 1일 이후 양도·대여한 분</b>부터 가상자산 소득에 세금이 부과될 예정입니다. 그 전에 판 코인은 과세 대상이 아닙니다.</p>
-          </article>
-          <article class="rule-card">
-            <div class="rule-num">2</div>
-            <h3>연 250만 원 공제 후 22% 분리과세</h3>
-            <p>한 해 순이익에서 <b>250만 원을 공제</b>한 금액에 <b>22%</b>(소득세 20% + 지방소득세 2%)를 적용합니다. 다른 소득과 합산하지 않는 분리과세입니다.</p>
-          </article>
-          <article class="rule-card">
-            <div class="rule-num">3</div>
-            <h3>2028년 12월 31일 의제취득가</h3>
-            <p>2029년 이전 보유분은 취득가액을 <b>실제 취득가액과 2028년 12월 31일 시가 중 큰 금액</b>으로 인정합니다. 오래전 싸게 산 코인일수록 이 기록이 중요합니다.</p>
-          </article>
-        </div>
-        <p class="notice-line">
-          <b>알려드립니다.</b> 과세 시행을 2029년으로 2년 유예하는 소득세법 개정안이 2026년 12월 2일 국회 본회의를 통과했습니다.
-          손실은 다음 해부터 3년간 이월해 공제받을 수 있게 됐고, 거래소는 2027년부터 과세 준비용 거래자료를 국세청에 제출합니다.
-          세부 내용은 공포·시행령에 따라 달라질 수 있으니, 신고 전 최신 법령을 확인하세요.
-        </p>
-      </section>
-
-      <!-- 계산기 -->
-      <section class="block" id="calculator" aria-labelledby="calc-title">
-        <div class="section-head">
-          <h2 id="calc-title">코인 세금 계산기</h2>
-          <p>코인별로 매도 금액과 취득 정보를 넣으면 예상 세액이 바로 계산됩니다. 입력한 숫자는 이 브라우저 안에서만 처리됩니다.</p>
-        </div>
-        <div class="calc-shell">
-          <div class="calc-body">
-            <div>
-              <div id="coin-rows"></div>
-              <button type="button" class="add-row-btn" id="add-row">+ 코인 추가하기</button>
-              <p class="calc-how">
-                <b>계산 방식</b> · 인정 취득가 = 실제 취득가와 2028-12-31 시가 중 큰 금액 ·
-                코인별 손익 = 매도 금액 − 인정 취득가 − 필요경비 · 전체 손익을 통산한 뒤 250만 원을 공제하고 22%를 적용합니다.
-                2029년 이후에 산 코인은 12/31 시가를 비워 두세요.
-              </p>
-            </div>
-            <aside class="summary" aria-label="예상 세액 요약" aria-live="polite">
-              <h3>예상 세액 요약</h3>
-              <div class="sum-line"><span>전체 순이익 (손익통산)</span><b id="sum-profit">0원</b></div>
-              <div class="sum-line"><span>기본공제 (연 250만 원)</span><b id="sum-deduction">0원</b></div>
-              <div class="sum-divider"></div>
-              <div class="sum-line"><span>과세표준</span><b id="sum-base">0원</b></div>
-              <div class="sum-line"><span>소득세 (20%)</span><b id="sum-income-tax">0원</b></div>
-              <div class="sum-line"><span>지방소득세 (2%)</span><b id="sum-local-tax">0원</b></div>
-              <div class="sum-total-label">예상 세액 합계</div>
-              <div class="sum-total"><span id="sum-total">0</span><small> 원</small></div>
-              <p class="sum-note" id="sum-note"></p>
-            </aside>
-          </div>
-        </div>
-
-        <!-- 코인별 손익표 + 신고용 리포트 -->
-        <div class="tool-card" id="profit-table">
-          <h3>코인별 손익표</h3>
-          <p class="tool-desc">위 계산기에 입력한 코인별 인정 취득가와 손익을 한눈에 보여줍니다. 입력값을 바꾸면 표도 바로 갱신됩니다.</p>
-          <div class="table-scroll">
-            <table class="profit-table" aria-label="코인별 손익표">
-              <thead>
-                <tr>
-                  <th scope="col">코인</th>
-                  <th scope="col">매도 금액</th>
-                  <th scope="col">실제 취득가</th>
-                  <th scope="col">2028-12-31 시가</th>
-                  <th scope="col">인정 취득가</th>
-                  <th scope="col">필요경비</th>
-                  <th scope="col">손익</th>
-                </tr>
-              </thead>
-              <tbody id="profit-table-body"></tbody>
-              <tfoot id="profit-table-foot"></tfoot>
-            </table>
-          </div>
-          <div class="tool-actions" id="report">
-            <button type="button" class="btn-tool" id="report-download">신고용 리포트 다운로드 (CSV)</button>
-          </div>
-          <p class="calc-how">엑셀에서 바로 열리는 CSV 파일로 내려받습니다. 코인별 손익과 합계, 기본공제, 예상 세액이 함께 들어갑니다.</p>
-        </div>
-
-        <!-- 거래내역 CSV 자동 계산 -->
-        <div class="tool-card" id="csv-upload">
-          <h3>거래내역 파일 자동 계산</h3>
-          <p class="tool-desc">거래내역 CSV 파일을 올리면 코인별 매도금액과 취득가를 자동으로 집계해 위 계산기에 채워 넣습니다. 파일은 서버로 전송되지 않고 이 브라우저 안에서만 처리됩니다.</p>
-          <div class="upload-box">
-            <p>코인 이름과 매도·취득 금액 열이 있는 CSV 파일이면 됩니다. 열 제목(코인/종목/매도/취득 등)은 자동으로 찾습니다.</p>
-            <label class="btn-tool" for="csv-file">CSV 파일 선택하기</label>
-            <input type="file" id="csv-file" accept=".csv,text/csv" hidden />
-            <p class="upload-status" id="csv-status" role="status"></p>
-          </div>
-          <div class="csv-example">
-            <b>예시 형식</b> (열 제목은 한글·영문 모두 인식합니다)<br />
-            <code>코인,매도금액,취득가,수수료
-비트코인,30000000,15000000,50000
-이더리움,8000000,10000000,20000</code>
-          </div>
-        </div>
-        <!-- 광고 슬롯: 트래픽이 쌓인 뒤 이 자리에 광고를 배치합니다 -->
-        <div class="ad-slot" id="ad-slot-after-calculator" aria-hidden="true"></div>
-      </section>
-
-      <!-- 체크리스트 -->
-      <section class="block" id="checklist" aria-labelledby="check-title">
-        <div class="section-head">
-          <h2 id="check-title">2028년 12월 31일 스냅샷 체크리스트</h2>
-          <p>의제취득가를 인정받으려면 기준일 시점의 보유 기록이 필요합니다. 다섯 단계를 하나씩 끝내 두세요. 체크 상태는 이 기기에 저장됩니다.</p>
-        </div>
-        <div class="check-shell">
-          <div class="progress-row">
-            <div class="progress-track" role="progressbar" aria-label="체크리스트 진행률" aria-valuemin="0" aria-valuemax="5" aria-valuenow="0" id="progress-bar">
-              <div class="progress-fill" id="progress-fill"></div>
-            </div>
-            <div class="progress-text" id="progress-text">0 / 5 완료</div>
-          </div>
-          <ul class="check-list" id="check-list"></ul>
-          <p class="check-done-msg" id="check-done-msg">다섯 단계를 모두 마쳤습니다. 기준일 기록이 준비됐으니, 이제 2029년 매도 시점에 이 자료로 취득가를 증명할 수 있습니다.</p>
-        </div>
-        <!-- 광고 슬롯: 섹션 사이 배치용 -->
-        <div class="ad-slot" id="ad-slot-between-sections" aria-hidden="true"></div>
-      </section>
-
-      <!-- 세금 일정 -->
-      <section class="block" id="schedule" aria-labelledby="schedule-title">
-        <div class="section-head">
-          <h2 id="schedule-title">코인 세금 일정</h2>
-          <p>놓치면 손해인 날짜 세 가지입니다. 캘린더 파일(.ics)을 내려받아 휴대폰이나 컴퓨터 캘린더에 넣어 두세요.</p>
-        </div>
-        <div class="check-shell">
-          <ul class="timeline">
-            <li>
-              <div class="t-date">2028.12.31</div>
-              <div class="t-body">
-                <h4>의제취득가 기준일</h4>
-                <p>이 날 자정 기준 보유 코인별 수량과 시가를 기록해야 취득가로 인정받을 수 있습니다.</p>
-              </div>
-              <button type="button" class="btn-tool secondary" data-ics="0">캘린더에 추가 (.ics)</button>
-            </li>
-            <li>
-              <div class="t-date">2029.01.01</div>
-              <div class="t-body">
-                <h4>가상자산 과세 시행</h4>
-                <p>이 날 이후 양도·대여한 분부터 연 250만 원 공제 후 22% 분리과세가 적용될 예정입니다.</p>
-              </div>
-              <button type="button" class="btn-tool secondary" data-ics="1">캘린더에 추가 (.ics)</button>
-            </li>
-            <li>
-              <div class="t-date">2030.05</div>
-              <div class="t-body">
-                <h4>첫 신고 기간</h4>
-                <p>2029년 양도분에 대한 첫 신고가 2030년 5월에 이뤄질 예정입니다. 거래내역 원본을 미리 모아 두세요.</p>
-              </div>
-              <button type="button" class="btn-tool secondary" data-ics="2">캘린더에 추가 (.ics)</button>
-            </li>
-          </ul>
-        </div>
-      </section>
-
-      <!-- 무료 기능 -->
-      <section class="block" id="features" aria-labelledby="features-title">
-        <div class="section-head">
-          <h2 id="features-title">무료 기능</h2>
-          <p>호들코리아의 모든 기능은 무료입니다. 가입 없이 바로 사용할 수 있습니다.</p>
-        </div>
-        <div class="soon-grid">
-          <a class="soon-card" href="#profit-table">
-            <span class="soon-tag">무료 · 사용 가능</span>
-            <h3>코인별 손익표</h3>
-            <p>보유 코인마다 인정 취득가와 현재 손익을 한눈에 보는 표입니다.</p>
+        <div class="tool-grid">
+          <a class="tool-link-card" href="/average.html">
+            <div class="tool-icon">평</div>
+            <h3>물타기 계산기</h3>
+            <p>추가 매수하면 평단이 얼마가 되는지, 목표 평단까지 얼마를 더 사야 하는지 계산합니다.</p>
+            <span class="soon-go">계산하기 →</span>
+          </a>
+          <a class="tool-link-card" href="/profit.html">
+            <div class="tool-icon">%</div>
+            <h3>수익률·본전 계산기</h3>
+            <p>수수료를 반영한 실제 수익금과 수익률, 하락 후 본전 회복에 필요한 상승률을 보여줍니다.</p>
+            <span class="soon-go">계산하기 →</span>
+          </a>
+          <a class="tool-link-card" href="/kimchi.html">
+            <div class="tool-icon">김</div>
+            <h3>김프 계산기</h3>
+            <p>업비트와 바이낸스 실시간 시세로 비트코인·이더리움 등 주요 코인의 김치 프리미엄을 확인합니다.</p>
+            <span class="soon-go">실시간 김프 보기 →</span>
+          </a>
+          <a class="tool-link-card" href="/tax.html">
+            <div class="tool-icon">세</div>
+            <h3>코인 세금 계산기</h3>
+            <p>2029년 가상자산 과세, 연 250만 원 공제 후 22%와 2028년 12월 31일 의제취득가를 반영해 예상 세액을 계산합니다.</p>
+            <span class="soon-go">계산하기 →</span>
+          </a>
+          <a class="tool-link-card" href="/tax.html#profit-table">
+            <div class="tool-icon">표</div>
+            <h3>코인별 손익표 · 신고용 리포트</h3>
+            <p>코인별 인정 취득가와 손익을 표로 보고, 엑셀에서 열리는 CSV 리포트로 내려받습니다.</p>
             <span class="soon-go">손익표 보기 →</span>
           </a>
-          <a class="soon-card" href="#csv-upload">
-            <span class="soon-tag">무료 · 사용 가능</span>
+          <a class="tool-link-card" href="/tax.html#csv-upload">
+            <div class="tool-icon">CSV</div>
             <h3>거래내역 파일 자동 계산</h3>
-            <p>거래내역 CSV 파일을 올리면 코인별 손익과 예상 세액을 자동으로 계산합니다.</p>
+            <p>거래내역 CSV 파일을 올리면 코인별 손익과 예상 세액을 자동으로 집계합니다.</p>
             <span class="soon-go">파일 올려 계산하기 →</span>
           </a>
-          <a class="soon-card" href="#report">
-            <span class="soon-tag">무료 · 사용 가능</span>
-            <h3>신고용 리포트 다운로드</h3>
-            <p>계산 결과를 엑셀에서 열리는 CSV 리포트로 내려받을 수 있습니다.</p>
-            <span class="soon-go">리포트 받기 →</span>
+        </div>
+        <!-- 광고 슬롯: 트래픽이 쌓인 뒤 이 자리에 광고를 배치합니다 -->
+        <div class="ad-slot" id="ad-slot-hub-tools" aria-hidden="true"></div>
+      </section>
+
+      <section class="block" aria-labelledby="guides-title">
+        <div class="section-head">
+          <h2 id="guides-title">거래소별 거래내역 다운로드 가이드</h2>
+          <p>코인 세금 신고 준비의 첫 단계는 거래내역 원본 보관입니다.</p>
+        </div>
+        <div class="soon-grid">
+          <a class="soon-card" href="/guide-upbit.html">
+            <span class="soon-tag">가이드</span>
+            <h3>업비트 거래내역 다운로드</h3>
+            <p>거래내역서 PDF 발급과 잔고증명서 준비 방법입니다.</p>
+            <span class="soon-go">가이드 보기 →</span>
           </a>
-          <a class="soon-card" href="#schedule">
-            <span class="soon-tag">무료 · 사용 가능</span>
-            <h3>세금 일정</h3>
-            <p>기준일, 과세 시행일, 첫 신고 기간을 캘린더 파일로 받아 놓치지 않게 챙기세요.</p>
-            <span class="soon-go">일정 확인하기 →</span>
+          <a class="soon-card" href="/guide-bithumb.html">
+            <span class="soon-tag">가이드</span>
+            <h3>빗썸 거래내역 엑셀 다운로드</h3>
+            <p>거래내역 엑셀 파일과 확인서 발급 방법입니다.</p>
+            <span class="soon-go">가이드 보기 →</span>
+          </a>
+          <a class="soon-card" href="/guide-binance.html">
+            <span class="soon-tag">가이드</span>
+            <h3>바이낸스 거래내역 CSV 다운로드</h3>
+            <p>해외 거래소 거래 기록을 파일로 받는 방법입니다.</p>
+            <span class="soon-go">가이드 보기 →</span>
+          </a>
+          <a class="soon-card" href="/tax.html#checklist">
+            <span class="soon-tag">체크리스트</span>
+            <h3>2028년 12월 31일 스냅샷 체크리스트</h3>
+            <p>의제취득가를 인정받기 위한 다섯 가지 준비 단계입니다.</p>
+            <span class="soon-go">체크리스트 보기 →</span>
           </a>
         </div>
       </section>
@@ -617,552 +531,38 @@
 
     <footer class="site">
       <div class="wrap">
-        <div class="foot-brand">호들코리아 <small>hodl.kr</small></div>
-        <p><b>본 계산기는 참고용 정보 제공 도구이며 세무 자문이 아닙니다.</b> 계산 결과는 입력값과 시행 예정 규칙을 바탕으로 한 추정치로, 실제 신고 세액과 다를 수 있습니다. 중요한 의사결정 전에는 세무 전문가와 상담하세요.</p>
-        <p>모든 계산은 사용자의 브라우저 안에서만 처리되며, 입력한 자산 정보는 서버로 전송되지 않습니다.</p>
-        <p>가상자산 과세의 시행 시기와 세부 내용은 입법에 따라 바뀔 수 있습니다.</p>
-        <p><a href="/privacy.html">개인정보처리방침</a></p>
+        <div class="foot-brand">호들계산기 <small>hodl.kr</small></div>
+        <p><b>본 계산기는 참고용 정보 제공 도구이며 투자·세무 자문이 아닙니다.</b> 계산 결과는 입력값과 공개 시세를 바탕으로 한 추정치로, 실제 체결 가격·신고 세액과 다를 수 있습니다. 중요한 의사결정 전에는 전문가와 상담하세요.</p>
+        <p>입력한 숫자는 사용자의 브라우저 안에서만 처리되며 서버로 전송되지 않습니다. 김프 계산기의 시세는 업비트·바이낸스 공개 API에서 불러옵니다.</p>
+        <p><a href="/average.html">물타기 계산기</a> · <a href="/profit.html">수익률 계산기</a> · <a href="/kimchi.html">김프 계산기</a> · <a href="/tax.html">코인 세금 계산기</a> · <a href="/privacy.html">개인정보처리방침</a></p>
       </div>
     </footer>
-
-
-    <nav style="max-width:760px;margin:0 auto;padding:24px 20px 48px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','Malgun Gothic',sans-serif">
-      <h2 style="font-size:20px">거래소별 거래내역 다운로드 가이드</h2>
-      <ul style="line-height:2;padding-left:20px">
-        <li><a href="/guide-upbit.html">업비트 거래내역 다운로드 방법</a></li>
-        <li><a href="/guide-bithumb.html">빗썸 거래내역 엑셀 다운로드 방법</a></li>
-        <li><a href="/guide-binance.html">바이낸스 거래내역 CSV 다운로드 방법</a></li>
-      </ul>
-    </nav>
     <script>
       (function () {
         "use strict";
-
-        /* ---------- helpers ---------- */
-        function fmt(n) {
-          var sign = n < 0 ? "-" : "";
-          return sign + Math.abs(Math.round(n)).toLocaleString("ko-KR");
-        }
-        function fmtWon(n) { return fmt(n) + "원"; }
-        function parseAmount(str) {
-          var digits = String(str == null ? "" : str).replace(/[^0-9]/g, "");
-          if (!digits) return 0;
-          var n = parseInt(digits, 10);
-          return isNaN(n) ? 0 : n;
-        }
-        function el(id) { return document.getElementById(id); }
-
-        /* ---------- countdown to 2028-12-31 23:59:59 KST ---------- */
         var TARGET = new Date("2028-12-31T23:59:59+09:00").getTime();
+        function el(id) { return document.getElementById(id); }
         function pad(n) { return String(n).padStart(2, "0"); }
-        function tickCountdown() {
-          var now = Date.now();
-          var diff = TARGET - now;
+        function tick() {
+          var diff = TARGET - Date.now();
           if (diff <= 0) {
-            el("cd-dday").innerHTML = "기준일 경과";
+            el("cd-dday").textContent = "기준일 경과";
             el("cd-days").textContent = "0";
             el("cd-hours").textContent = "00";
             el("cd-mins").textContent = "00";
             el("cd-secs").textContent = "00";
-            el("cd-note").textContent = "2028년 12월 31일이 지났습니다. 보유했던 기록과 거래내역 원본을 잘 보관해 두세요.";
             return;
           }
           var totalSec = Math.floor(diff / 1000);
           var days = Math.floor(totalSec / 86400);
-          var hours = Math.floor((totalSec % 86400) / 3600);
-          var mins = Math.floor((totalSec % 3600) / 60);
-          var secs = totalSec % 60;
           el("cd-dday").innerHTML = "D-" + days + " <small>2028.12.31까지</small>";
           el("cd-days").textContent = days;
-          el("cd-hours").textContent = pad(hours);
-          el("cd-mins").textContent = pad(mins);
-          el("cd-secs").textContent = pad(secs);
+          el("cd-hours").textContent = pad(Math.floor((totalSec % 86400) / 3600));
+          el("cd-mins").textContent = pad(Math.floor((totalSec % 3600) / 60));
+          el("cd-secs").textContent = pad(totalSec % 60);
         }
-        tickCountdown();
-        setInterval(tickCountdown, 1000);
-
-        /* ---------- calculator ---------- */
-        var DEDUCTION = 2500000;
-        var rowsWrap = el("coin-rows");
-        var rowSeq = 0;
-
-        var FIELD_DEFS = [
-          { key: "sell", label: "매도 금액", hint: "2029년 이후 팔았거나 팔 예정인 총액" },
-          { key: "cost", label: "실제 취득가", hint: "처음 살 때 낸 총액" },
-          { key: "snapshot", label: "2028-12-31 시가", optional: true, hint: "기준일 보유분 평가액 · 없으면 비워 두세요" },
-          { key: "fee", label: "필요경비", optional: true, hint: "거래 수수료 등" }
-        ];
-
-        function createRow(data) {
-          rowSeq += 1;
-          var id = rowSeq;
-          var row = document.createElement("div");
-          row.className = "coin-row";
-          row.dataset.rowId = id;
-
-          var head = document.createElement("div");
-          head.className = "coin-row-head";
-          var nameInput = document.createElement("input");
-          nameInput.className = "coin-name";
-          nameInput.type = "text";
-          nameInput.value = data.name || "";
-          nameInput.placeholder = "코인 이름 (예: 비트코인)";
-          nameInput.setAttribute("aria-label", "코인 이름");
-          var removeBtn = document.createElement("button");
-          removeBtn.type = "button";
-          removeBtn.className = "row-remove";
-          removeBtn.textContent = "×";
-          removeBtn.setAttribute("aria-label", "이 코인 행 삭제");
-          removeBtn.addEventListener("click", function () {
-            row.remove();
-            refreshRemoveButtons();
-            recalc();
-          });
-          head.appendChild(nameInput);
-          head.appendChild(removeBtn);
-          row.appendChild(head);
-
-          var grid = document.createElement("div");
-          grid.className = "field-grid";
-          FIELD_DEFS.forEach(function (def) {
-            var field = document.createElement("div");
-            field.className = "field";
-            var label = document.createElement("label");
-            label.htmlFor = "f-" + id + "-" + def.key;
-            label.innerHTML = def.label + (def.optional ? ' <span class="opt">(선택)</span>' : "");
-            var wrap = document.createElement("div");
-            wrap.className = "input-wrap";
-            var input = document.createElement("input");
-            input.id = "f-" + id + "-" + def.key;
-            input.type = "text";
-            input.inputMode = "numeric";
-            input.autocomplete = "off";
-            input.dataset.key = def.key;
-            input.placeholder = "0";
-            var initial = data[def.key] || 0;
-            input.value = initial ? fmt(initial) : "";
-            input.addEventListener("input", function () {
-              var raw = input.value.replace(/[^0-9]/g, "");
-              input.value = raw ? fmt(parseInt(raw, 10)) : "";
-              recalc();
-            });
-            var unit = document.createElement("span");
-            unit.className = "unit";
-            unit.textContent = "원";
-            wrap.appendChild(input);
-            wrap.appendChild(unit);
-            var hint = document.createElement("div");
-            hint.className = "hint";
-            hint.textContent = def.hint;
-            field.appendChild(label);
-            field.appendChild(wrap);
-            field.appendChild(hint);
-            grid.appendChild(field);
-          });
-          row.appendChild(grid);
-
-          var result = document.createElement("div");
-          result.className = "row-result";
-          result.innerHTML =
-            '<span>인정 취득가 <b data-out="recognized">0원</b><span class="applied-tag" data-out="tag" hidden>12/31 시가 적용</span></span>' +
-            '<span data-out="profit-wrap">코인 손익 <b data-out="profit">0원</b></span>';
-          row.appendChild(result);
-
-          rowsWrap.appendChild(row);
-          refreshRemoveButtons();
-          return row;
-        }
-
-        function refreshRemoveButtons() {
-          var rows = rowsWrap.querySelectorAll(".coin-row");
-          rows.forEach(function (row) {
-            row.querySelector(".row-remove").disabled = rows.length <= 1;
-          });
-        }
-
-        function readRow(row) {
-          var values = {};
-          row.querySelectorAll("input[data-key]").forEach(function (input) {
-            values[input.dataset.key] = parseAmount(input.value);
-          });
-          return values;
-        }
-
-        var lastResult = { rows: [], totalProfit: 0, deduction: 0, base: 0, incomeTax: 0, localTax: 0, totalTax: 0 };
-
-        function recalc() {
-          var totalProfit = 0;
-          var resultRows = [];
-          rowsWrap.querySelectorAll(".coin-row").forEach(function (row) {
-            var v = readRow(row);
-            var recognized = Math.max(v.cost, v.snapshot);
-            var profit = v.sell - recognized - v.fee;
-            totalProfit += profit;
-            resultRows.push({
-              name: row.querySelector(".coin-name").value.trim() || "이름 없는 코인",
-              sell: v.sell, cost: v.cost, snapshot: v.snapshot,
-              recognized: recognized, fee: v.fee, profit: profit
-            });
-            row.querySelector('[data-out="recognized"]').textContent = fmtWon(recognized);
-            var tag = row.querySelector('[data-out="tag"]');
-            tag.hidden = !(v.snapshot > v.cost && v.snapshot > 0);
-            var profitWrap = row.querySelector('[data-out="profit-wrap"]');
-            profitWrap.className = profit > 0 ? "profit-pos" : profit < 0 ? "profit-neg" : "";
-            row.querySelector('[data-out="profit"]').textContent =
-              (profit > 0 ? "+" : "") + fmtWon(profit);
-          });
-
-          var deduction = totalProfit > 0 ? Math.min(DEDUCTION, totalProfit) : 0;
-          var base = Math.max(0, totalProfit - DEDUCTION);
-          var incomeTax = Math.round(base * 0.2);
-          var localTax = Math.round(base * 0.02);
-          var totalTax = incomeTax + localTax;
-
-          var profitEl = el("sum-profit");
-          profitEl.textContent = (totalProfit > 0 ? "+" : "") + fmtWon(totalProfit);
-          profitEl.parentElement.classList.toggle("neg", totalProfit < 0);
-          el("sum-deduction").textContent = deduction ? "-" + fmtWon(deduction) : "0원";
-          el("sum-base").textContent = fmtWon(base);
-          el("sum-income-tax").textContent = fmtWon(incomeTax);
-          el("sum-local-tax").textContent = fmtWon(localTax);
-          el("sum-total").textContent = fmt(totalTax);
-
-          lastResult = {
-            rows: resultRows, totalProfit: totalProfit, deduction: deduction,
-            base: base, incomeTax: incomeTax, localTax: localTax, totalTax: totalTax
-          };
-          renderProfitTable(resultRows, totalProfit);
-
-          var note = el("sum-note");
-          if (totalProfit <= 0) {
-            note.innerHTML = "순이익이 없어 예상 세액은 <strong>0원</strong>입니다. 손실은 같은 해 이익과 통산됩니다.";
-          } else if (base === 0) {
-            note.innerHTML = "순이익이 연 250만 원 공제 범위 안이라 예상 세액은 <strong>0원</strong>입니다.";
-          } else {
-            note.innerHTML = "과세표준 " + fmtWon(base) + "에 22%를 적용한 추정치입니다. 실제 신고 세액과 다를 수 있습니다.";
-          }
-        }
-
-        /* 기본 예시: 순이익 1,000만 원 → 세금 165만 원 */
-        createRow({ name: "비트코인 (예시)", sell: 30000000, cost: 15000000, snapshot: 20000000, fee: 0 });
-        recalc();
-
-        el("add-row").addEventListener("click", function () {
-          var row = createRow({ name: "" });
-          recalc();
-          var nameInput = row.querySelector(".coin-name");
-          nameInput.focus();
-          row.scrollIntoView({ behavior: "smooth", block: "center" });
-        });
-
-
-        /* ---------- 코인별 손익표 ---------- */
-        function renderProfitTable(rows, totalProfit) {
-          var tbody = el("profit-table-body");
-          var tfoot = el("profit-table-foot");
-          if (!tbody || !tfoot) return;
-          tbody.innerHTML = "";
-          var sums = { sell: 0, cost: 0, snapshot: 0, recognized: 0, fee: 0 };
-          rows.forEach(function (r) {
-            sums.sell += r.sell; sums.cost += r.cost; sums.snapshot += r.snapshot;
-            sums.recognized += r.recognized; sums.fee += r.fee;
-            var tr = document.createElement("tr");
-            [r.name, fmtWon(r.sell), fmtWon(r.cost), r.snapshot ? fmtWon(r.snapshot) : "-",
-             fmtWon(r.recognized), r.fee ? fmtWon(r.fee) : "-",
-             (r.profit > 0 ? "+" : "") + fmtWon(r.profit)].forEach(function (text, i) {
-              var td = document.createElement("td");
-              td.textContent = text;
-              if (i === 6) td.className = r.profit > 0 ? "pos" : r.profit < 0 ? "neg" : "";
-              tr.appendChild(td);
-            });
-            tbody.appendChild(tr);
-          });
-          tfoot.innerHTML = "";
-          var tr = document.createElement("tr");
-          ["합계", fmtWon(sums.sell), fmtWon(sums.cost), sums.snapshot ? fmtWon(sums.snapshot) : "-",
-           fmtWon(sums.recognized), sums.fee ? fmtWon(sums.fee) : "-",
-           (totalProfit > 0 ? "+" : "") + fmtWon(totalProfit)].forEach(function (text, i) {
-            var td = document.createElement("td");
-            td.textContent = text;
-            if (i === 6) td.className = totalProfit > 0 ? "pos" : totalProfit < 0 ? "neg" : "";
-            tr.appendChild(td);
-          });
-          tfoot.appendChild(tr);
-        }
-
-        /* ---------- 파일 다운로드 공통 ---------- */
-        function downloadBlob(content, filename, type) {
-          var blob = new Blob([content], { type: type });
-          var url = URL.createObjectURL(blob);
-          var a = document.createElement("a");
-          a.href = url;
-          a.download = filename;
-          document.body.appendChild(a);
-          a.click();
-          a.remove();
-          setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
-        }
-        function csvCell(value) {
-          var s = String(value == null ? "" : value);
-          return /[",\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
-        }
-
-        /* ---------- 신고용 리포트 CSV (UTF-8 BOM) ---------- */
-        el("report-download").addEventListener("click", function () {
-          var r = lastResult;
-          var lines = [];
-          lines.push(["호들코리아(hodl.kr) 코인 세금 계산 리포트"].map(csvCell).join(","));
-          lines.push(["생성일", new Date().toISOString().slice(0, 10)].map(csvCell).join(","));
-          lines.push("");
-          lines.push(["코인", "매도금액", "실제취득가", "2028-12-31 시가", "인정취득가", "필요경비", "손익"].map(csvCell).join(","));
-          var sums = { sell: 0, cost: 0, snapshot: 0, recognized: 0, fee: 0 };
-          r.rows.forEach(function (row) {
-            sums.sell += row.sell; sums.cost += row.cost; sums.snapshot += row.snapshot;
-            sums.recognized += row.recognized; sums.fee += row.fee;
-            lines.push([row.name, row.sell, row.cost, row.snapshot, row.recognized, row.fee, row.profit].map(csvCell).join(","));
-          });
-          lines.push(["합계", sums.sell, sums.cost, sums.snapshot, sums.recognized, sums.fee, r.totalProfit].map(csvCell).join(","));
-          lines.push("");
-          lines.push(["전체 순이익 (손익통산)", r.totalProfit].map(csvCell).join(","));
-          lines.push(["기본공제 (연 250만 원)", r.deduction].map(csvCell).join(","));
-          lines.push(["과세표준", r.base].map(csvCell).join(","));
-          lines.push(["소득세 (20%)", r.incomeTax].map(csvCell).join(","));
-          lines.push(["지방소득세 (2%)", r.localTax].map(csvCell).join(","));
-          lines.push(["예상 세액 합계", r.totalTax].map(csvCell).join(","));
-          lines.push("");
-          lines.push(["본 리포트는 참고용 추정치이며 세무 자문이 아닙니다."].map(csvCell).join(","));
-          downloadBlob("\uFEFF" + lines.join("\r\n"), "호들코리아-코인세금-리포트.csv", "text/csv;charset=utf-8");
-        });
-
-        /* ---------- 거래내역 CSV 자동 계산 ---------- */
-        function parseCsvText(text) {
-          var rows = [], row = [], cell = "", inQuotes = false;
-          text = text.replace(/^\uFEFF/, "");
-          for (var i = 0; i < text.length; i++) {
-            var ch = text[i];
-            if (inQuotes) {
-              if (ch === '"') {
-                if (text[i + 1] === '"') { cell += '"'; i++; }
-                else inQuotes = false;
-              } else cell += ch;
-            } else if (ch === '"') inQuotes = true;
-            else if (ch === "," || ch === "\t" || ch === ";") { row.push(cell); cell = ""; }
-            else if (ch === "\n" || ch === "\r") {
-              if (ch === "\r" && text[i + 1] === "\n") i++;
-              row.push(cell); cell = "";
-              if (row.some(function (c) { return c.trim() !== ""; })) rows.push(row);
-              row = [];
-            } else cell += ch;
-          }
-          row.push(cell);
-          if (row.some(function (c) { return c.trim() !== ""; })) rows.push(row);
-          return rows;
-        }
-        function parseCsvNumber(str) {
-          var cleaned = String(str == null ? "" : str).replace(/[^0-9.\-]/g, "");
-          var n = parseFloat(cleaned);
-          return isNaN(n) ? 0 : Math.round(n);
-        }
-        var CSV_HEADER_RULES = [
-          { key: "snapshot", words: ["의제취득", "기준일", "스냅샷", "snapshot", "2028"] },
-          { key: "fee", words: ["수수료", "필요경비", "fee", "commission"] },
-          { key: "sell", words: ["매도", "판매", "양도", "sell", "sold", "proceeds"] },
-          { key: "cost", words: ["취득", "매수", "구매", "cost", "buy", "purchase"] },
-          { key: "type", words: ["거래구분", "구분", "타입", "종류", "type", "side"] },
-          { key: "amount", words: ["거래금액", "총액", "금액", "amount", "total"] },
-          { key: "name", words: ["코인", "종목", "자산", "심볼", "마켓", "coin", "symbol", "asset", "currency", "pair", "name"] }
-        ];
-        function detectCsvColumns(headerRow) {
-          var cols = {};
-          headerRow.forEach(function (raw, idx) {
-            var head = String(raw || "").trim().toLowerCase().replace(/\s+/g, "");
-            if (!head) return;
-            for (var i = 0; i < CSV_HEADER_RULES.length; i++) {
-              var rule = CSV_HEADER_RULES[i];
-              if (cols[rule.key] !== undefined) continue;
-              var matched = rule.words.some(function (w) { return head.indexOf(w) !== -1; });
-              if (matched) { cols[rule.key] = idx; break; }
-            }
-          });
-          return cols;
-        }
-        function setCsvStatus(message, ok) {
-          var status = el("csv-status");
-          status.textContent = message;
-          status.className = "upload-status show " + (ok ? "ok" : "err");
-        }
-        el("csv-file").addEventListener("change", function (event) {
-          var file = event.target.files && event.target.files[0];
-          if (!file) return;
-          var reader = new FileReader();
-          reader.onload = function () {
-            try {
-              var rows = parseCsvText(String(reader.result || ""));
-              if (rows.length < 2) throw new Error("empty");
-              var cols = detectCsvColumns(rows[0]);
-              var hasAmounts = (cols.sell !== undefined || cols.cost !== undefined) ||
-                               (cols.type !== undefined && cols.amount !== undefined);
-              if (cols.name === undefined || !hasAmounts) {
-                setCsvStatus("열 제목을 찾지 못했습니다. 첫 줄에 코인 이름 열과 매도·취득 금액 열 제목이 있는지 확인해 주세요. 아래 예시 형식을 참고하세요.", false);
-                return;
-              }
-              var byCoin = {}, order = [];
-              rows.slice(1).forEach(function (cells) {
-                var name = String(cells[cols.name] || "").trim();
-                if (!name) return;
-                if (!byCoin[name]) {
-                  byCoin[name] = { name: name, sell: 0, cost: 0, snapshot: 0, fee: 0 };
-                  order.push(name);
-                }
-                var agg = byCoin[name];
-                if (cols.sell !== undefined) agg.sell += parseCsvNumber(cells[cols.sell]);
-                if (cols.cost !== undefined) agg.cost += parseCsvNumber(cells[cols.cost]);
-                if (cols.snapshot !== undefined) agg.snapshot += parseCsvNumber(cells[cols.snapshot]);
-                if (cols.fee !== undefined) agg.fee += parseCsvNumber(cells[cols.fee]);
-                if (cols.type !== undefined && cols.amount !== undefined &&
-                    cols.sell === undefined && cols.cost === undefined) {
-                  var typeText = String(cells[cols.type] || "").toLowerCase();
-                  var amount = parseCsvNumber(cells[cols.amount]);
-                  if (/매도|판매|sell|sold/.test(typeText)) agg.sell += amount;
-                  else if (/매수|구매|buy|purchase/.test(typeText)) agg.cost += amount;
-                }
-              });
-              if (!order.length) {
-                setCsvStatus("집계할 거래 행을 찾지 못했습니다. 파일 내용을 확인해 주세요.", false);
-                return;
-              }
-              rowsWrap.innerHTML = "";
-              order.forEach(function (name) { createRow(byCoin[name]); });
-              recalc();
-              setCsvStatus("코인 " + order.length + "개를 집계해 계산기에 반영했습니다. 위 계산기와 손익표에서 결과를 확인하세요.", true);
-              el("calculator").scrollIntoView({ behavior: "smooth", block: "start" });
-            } catch (e) {
-              setCsvStatus("파일을 읽지 못했습니다. CSV 파일인지 확인하고 다시 시도해 주세요.", false);
-            } finally {
-              event.target.value = "";
-            }
-          };
-          reader.onerror = function () {
-            setCsvStatus("파일을 읽지 못했습니다. 다시 시도해 주세요.", false);
-            event.target.value = "";
-          };
-          reader.readAsText(file, "UTF-8");
-        });
-
-        /* ---------- 세금 일정 .ics 다운로드 ---------- */
-        var TAX_EVENTS = [
-          {
-            start: "20281231", end: "20290101",
-            title: "호들코리아 · 의제취득가 기준일 (2028-12-31)",
-            desc: "보유 코인별 수량과 2028년 12월 31일 시가를 기록하세요. 의제취득가 인정의 근거가 됩니다. https://hodl.kr"
-          },
-          {
-            start: "20290101", end: "20290102",
-            title: "호들코리아 · 가상자산 과세 시행 (2029-01-01)",
-            desc: "2029년 1월 1일 이후 양도·대여분부터 연 250만 원 공제 후 22% 분리과세가 적용될 예정입니다. https://hodl.kr"
-          },
-          {
-            start: "20300501", end: "20300601",
-            title: "호들코리아 · 첫 가상자산 소득 신고 기간 (2030년 5월)",
-            desc: "2029년 양도분에 대한 첫 신고 기간입니다. 거래내역 원본과 기준일 기록을 준비하세요. https://hodl.kr"
-          }
-        ];
-        function icsEscape(s) {
-          return String(s).replace(/\\/g, "\\\\").replace(/;/g, "\\;").replace(/,/g, "\\,").replace(/\n/g, "\\n");
-        }
-        document.querySelectorAll("[data-ics]").forEach(function (btn) {
-          btn.addEventListener("click", function () {
-            var ev = TAX_EVENTS[Number(btn.dataset.ics)];
-            if (!ev) return;
-            var stamp = new Date().toISOString().replace(/[-:]/g, "").split(".")[0] + "Z";
-            var ics = [
-              "BEGIN:VCALENDAR",
-              "VERSION:2.0",
-              "PRODID:-//hodl.kr//호들코리아//KO",
-              "BEGIN:VEVENT",
-              "UID:hodl-kr-tax-" + ev.start + "@hodl.kr",
-              "DTSTAMP:" + stamp,
-              "DTSTART;VALUE=DATE:" + ev.start,
-              "DTEND;VALUE=DATE:" + ev.end,
-              "SUMMARY:" + icsEscape(ev.title),
-              "DESCRIPTION:" + icsEscape(ev.desc),
-              "END:VEVENT",
-              "END:VCALENDAR"
-            ].join("\r\n");
-            downloadBlob(ics, "호들코리아-세금일정-" + ev.start + ".ics", "text/calendar;charset=utf-8");
-          });
-        });
-
-        /* ---------- checklist (localStorage) ---------- */
-        var CHECK_ITEMS = [
-          {
-            title: "거래소 거래내역 전체 다운로드 · 원본 보관",
-            desc: "이용 중인 모든 거래소에서 가입 이후 전체 거래내역을 내려받아 원본 파일 그대로 보관하세요. 나중에 취득가를 증명할 가장 확실한 자료입니다."
-          },
-          {
-            title: "2028-12-31 보유 코인별 수량 · 시가 기록",
-            desc: "기준일 자정에 보유한 코인마다 수량과 그날의 시가(원화 평가액)를 기록하세요. 의제취득가 산정의 근거가 됩니다."
-          },
-          {
-            title: "개인 지갑 · 해외 거래소 보유분 기록",
-            desc: "국내 거래소 밖, 개인 지갑과 해외 거래소에 있는 코인도 빠짐없이 수량과 시가를 남기세요. 기록이 없으면 인정받기 어렵습니다."
-          },
-          {
-            title: "취득가액 증빙 없는 코인 표시",
-            desc: "언제 얼마에 샀는지 증빙이 없는 코인을 따로 표시해 두세요. 12/31 시가 기록이 특히 중요한 코인들입니다."
-          },
-          {
-            title: "스테이킹 · 에어드롭 수령 내역 분리 기록",
-            desc: "스테이킹 보상과 에어드롭으로 받은 코인은 매수분과 분리해 수령 시점과 수량을 기록하세요. 과세 방식이 다를 수 있습니다."
-          }
-        ];
-        var STORAGE_KEY = "hodl-kr-snapshot-checklist-v1";
-        var saved = [];
-        try {
-          var rawSaved = window.localStorage.getItem(STORAGE_KEY);
-          if (rawSaved) saved = JSON.parse(rawSaved) || [];
-        } catch (e) { saved = []; }
-
-        var listEl = el("check-list");
-        CHECK_ITEMS.forEach(function (item, idx) {
-          var li = document.createElement("li");
-          li.className = "check-item";
-          var label = document.createElement("label");
-          var checkbox = document.createElement("input");
-          checkbox.type = "checkbox";
-          checkbox.checked = saved.indexOf(idx) !== -1;
-          checkbox.setAttribute("aria-label", item.title);
-          var text = document.createElement("div");
-          text.className = "check-text";
-          text.innerHTML =
-            '<div class="step">STEP ' + (idx + 1) + "</div>" +
-            "<h3></h3><p></p>";
-          text.querySelector("h3").textContent = item.title;
-          text.querySelector("p").textContent = item.desc;
-          label.appendChild(checkbox);
-          label.appendChild(text);
-          li.appendChild(label);
-          listEl.appendChild(li);
-          checkbox.addEventListener("change", updateChecklist);
-        });
-
-        function updateChecklist() {
-          var boxes = listEl.querySelectorAll('input[type="checkbox"]');
-          var doneIdx = [];
-          boxes.forEach(function (box, idx) {
-            box.closest(".check-item").classList.toggle("done", box.checked);
-            if (box.checked) doneIdx.push(idx);
-          });
-          var done = doneIdx.length;
-          el("progress-fill").style.width = (done / CHECK_ITEMS.length * 100) + "%";
-          el("progress-text").textContent = done + " / " + CHECK_ITEMS.length + " 완료";
-          el("progress-bar").setAttribute("aria-valuenow", done);
-          el("check-done-msg").classList.toggle("show", done === CHECK_ITEMS.length);
-          try {
-            window.localStorage.setItem(STORAGE_KEY, JSON.stringify(doneIdx));
-          } catch (e) { /* 저장 불가 환경에서는 조용히 무시 */ }
-        }
-        updateChecklist();
+        tick();
+        setInterval(tick, 1000);
       })();
     </script>
   </body>

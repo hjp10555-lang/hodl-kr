@@ -1,0 +1,661 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>김프 계산기 — 실시간 김치 프리미엄 확인 | 호들계산기 hodl.kr</title>
+    <meta name="description" content="무료 실시간 김프 계산기. 업비트와 바이낸스 시세, 환율을 반영해 비트코인·이더리움·리플 등 주요 코인의 김치 프리미엄을 바로 확인합니다. 수동 입력 계산도 가능합니다." />
+    <meta name="keywords" content="김프 계산기, 김치 프리미엄, 김프 확인, 비트코인 김프, 역프 계산기" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="김프 계산기 — 호들계산기" />
+    <meta property="og:description" content="업비트 vs 바이낸스, 지금 김프는 몇 %? 실시간으로 확인하세요." />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+    <style>
+      :root {
+        color-scheme: light dark;
+        --bg: #f4f7fb;
+        --surface: #ffffff;
+        --surface-2: #eef3f9;
+        --ink: #0c1c33;
+        --ink-2: #43536b;
+        --ink-3: #72839c;
+        --line: #dde5f0;
+        --navy: #0a1e3c;
+        --navy-2: #10294f;
+        --accent: #00a86b;
+        --accent-ink: #00754a;
+        --accent-soft: #e2f5ec;
+        --danger: #d64545;
+        --danger-soft: #fdecec;
+        --radius: 18px;
+        --shadow: 0 10px 30px rgba(10, 30, 60, 0.08);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #081222;
+          --surface: #0e1e38;
+          --surface-2: #132845;
+          --ink: #eaf1fb;
+          --ink-2: #b3c2da;
+          --ink-3: #8195b3;
+          --line: #1e3557;
+          --navy: #0a1e3c;
+          --navy-2: #122c54;
+          --accent: #1fce8f;
+          --accent-ink: #4fe0ab;
+          --accent-soft: #0d2f26;
+          --danger: #ff7a7a;
+          --danger-soft: #3a1a1e;
+          --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+        }
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        * { transition: none !important; }
+      }
+      body {
+        margin: 0;
+        font-family: "Pretendard Variable", Pretendard, -apple-system, "Segoe UI", "Malgun Gothic", sans-serif;
+        background: var(--bg);
+        color: var(--ink);
+        line-height: 1.55;
+        -webkit-font-smoothing: antialiased;
+        padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+      }
+      button, input { font: inherit; }
+      button { cursor: pointer; }
+      .wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+
+      /* ---------- header ---------- */
+      header.site {
+        position: sticky; top: 0; z-index: 20;
+        background: color-mix(in srgb, var(--bg) 88%, transparent);
+        backdrop-filter: blur(10px);
+        border-bottom: 1px solid var(--line);
+      }
+      .site-inner { display: flex; align-items: center; justify-content: space-between; height: 56px; }
+      .brand { font-weight: 800; font-size: 20px; letter-spacing: -0.02em; color: var(--ink); text-decoration: none; }
+      .brand small { color: var(--accent); font-size: 13px; font-weight: 700; letter-spacing: 0; }
+      nav.site-nav { display: flex; gap: 4px; }
+      nav.site-nav a {
+        color: var(--ink-2); text-decoration: none; font-size: 14px; font-weight: 600;
+        padding: 8px 10px; border-radius: 10px; min-height: 36px; display: inline-flex; align-items: center;
+      }
+      nav.site-nav a:hover { background: var(--surface-2); color: var(--ink); }
+      @media (max-width: 560px) { nav.site-nav a:nth-child(3) { display: none; } }
+
+      /* ---------- hero ---------- */
+      .hero {
+        background: linear-gradient(150deg, var(--navy) 0%, var(--navy-2) 70%);
+        color: #eef4ff;
+        border-radius: 0 0 32px 32px;
+        padding: 52px 0 44px;
+      }
+      .badge-free {
+        display: inline-flex; align-items: center; gap: 6px;
+        background: rgba(31, 206, 143, 0.16); color: #4fe0ab;
+        border: 1px solid rgba(79, 224, 171, 0.4);
+        font-size: 13px; font-weight: 700;
+        padding: 5px 12px; border-radius: 999px;
+      }
+      .badge-free::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #4fe0ab; }
+      .hero h1 {
+        font-size: clamp(30px, 6vw, 50px); line-height: 1.22; letter-spacing: -0.03em;
+        margin: 18px 0 14px; font-weight: 800; word-break: keep-all;
+      }
+      .hero h1 em { font-style: normal; color: #4fe0ab; }
+      .hero p.lead { margin: 0 0 28px; color: #b9cbe6; font-size: clamp(15px, 2.6vw, 18px); max-width: 640px; word-break: keep-all; }
+      .hero-grid { display: grid; grid-template-columns: minmax(0,1.25fr) minmax(0,0.75fr); gap: 36px; align-items: center; }
+      @media (max-width: 820px) { .hero-grid { grid-template-columns: minmax(0,1fr); gap: 28px; } }
+      .cta-row { display: flex; gap: 10px; flex-wrap: wrap; }
+      .btn {
+        display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+        min-height: 50px; padding: 0 22px; border-radius: 14px;
+        font-weight: 700; font-size: 16px; text-decoration: none; border: 1px solid transparent;
+        transition: transform 0.12s ease, background 0.12s ease;
+      }
+      .btn:active { transform: scale(0.98); }
+      .btn-primary { background: var(--accent); color: #fff; }
+      .btn-primary:hover { background: #00925d; }
+      .btn-ghost { background: rgba(255,255,255,0.08); color: #eef4ff; border-color: rgba(255,255,255,0.25); }
+      .btn-ghost:hover { background: rgba(255,255,255,0.16); }
+
+      .countdown-card {
+        background: rgba(255, 255, 255, 0.06);
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        border-radius: var(--radius);
+        padding: 22px;
+      }
+      .countdown-card .cd-label { font-size: 13px; font-weight: 700; color: #9db4d6; letter-spacing: 0.02em; }
+      .countdown-card .cd-dday { font-size: 44px; font-weight: 800; letter-spacing: -0.03em; margin: 4px 0 2px; font-variant-numeric: tabular-nums; }
+      .countdown-card .cd-dday small { font-size: 18px; font-weight: 700; color: #9db4d6; }
+      .cd-units { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 16px; }
+      .cd-unit { background: rgba(4, 14, 30, 0.45); border-radius: 12px; padding: 10px 0 8px; text-align: center; }
+      .cd-unit b { display: block; font-size: 22px; font-variant-numeric: tabular-nums; letter-spacing: -0.01em; }
+      .cd-unit span { font-size: 11px; color: #9db4d6; font-weight: 600; }
+      .countdown-card .cd-note { margin: 14px 0 0; font-size: 13px; color: #9db4d6; word-break: keep-all; }
+
+      /* ---------- sections ---------- */
+      section.block { padding: 52px 0 8px; scroll-margin-top: 64px; }
+      .section-head { max-width: 680px; margin-bottom: 24px; }
+      .section-head h2 { font-size: clamp(24px, 4.5vw, 34px); letter-spacing: -0.025em; margin: 0 0 10px; font-weight: 800; word-break: keep-all; }
+      .section-head p { margin: 0; color: var(--ink-2); font-size: 16px; word-break: keep-all; }
+
+      .rule-grid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 14px; }
+      @media (max-width: 820px) { .rule-grid { grid-template-columns: minmax(0,1fr); } }
+      .rule-card {
+        background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+        padding: 24px; box-shadow: var(--shadow);
+      }
+      .rule-card .rule-num {
+        width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center;
+        background: var(--accent-soft); color: var(--accent-ink); font-weight: 800; font-size: 15px; margin-bottom: 14px;
+      }
+      .rule-card h3 { margin: 0 0 8px; font-size: 18px; letter-spacing: -0.02em; word-break: keep-all; }
+      .rule-card p { margin: 0; color: var(--ink-2); font-size: 15px; word-break: keep-all; }
+      .rule-card p b { color: var(--ink); }
+      .notice-line {
+        margin-top: 14px; padding: 14px 18px; border-radius: 14px;
+        background: var(--surface-2); color: var(--ink-2); font-size: 14px; word-break: keep-all;
+      }
+      .notice-line b { color: var(--ink); }
+
+      /* ---------- calculator ---------- */
+      .calc-shell {
+        background: var(--surface); border: 1px solid var(--line); border-radius: 24px;
+        box-shadow: var(--shadow); overflow: hidden;
+      }
+      .calc-body { padding: 26px; display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 30px; }
+      .calc-body > * { min-width: 0; }
+      @media (max-width: 900px) { .calc-body { grid-template-columns: minmax(0, 1fr); padding: 20px; gap: 24px; } }
+
+      .coin-row {
+        border: 1px solid var(--line); border-radius: var(--radius);
+        padding: 18px; margin-bottom: 14px; background: var(--surface);
+      }
+      .coin-row-head { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
+      .coin-name {
+        flex: 1; min-width: 0; min-height: 44px; padding: 0 14px;
+        border: 1px solid var(--line); border-radius: 12px;
+        background: var(--surface-2); color: var(--ink);
+        font-weight: 800; font-size: 16px; letter-spacing: -0.01em;
+      }
+      .coin-name:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+      .row-remove {
+        flex: none; width: 44px; height: 44px; border-radius: 12px;
+        border: 1px solid var(--line); background: var(--surface); color: var(--ink-3);
+        font-size: 18px; line-height: 1;
+      }
+      .row-remove:hover { color: var(--danger); border-color: var(--danger); }
+      .row-remove:disabled { opacity: 0.35; cursor: default; }
+      .field-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; }
+      .field { min-width: 0; }
+      @media (max-width: 520px) { .field-grid { grid-template-columns: minmax(0, 1fr); } }
+      .field label { display: block; font-size: 13px; font-weight: 700; color: var(--ink-2); margin-bottom: 6px; }
+      .field label .opt { color: var(--ink-3); font-weight: 600; }
+      .field .input-wrap { position: relative; }
+      .field input {
+        width: 100%; min-height: 48px; padding: 0 38px 0 14px;
+        border: 1px solid var(--line); border-radius: 12px;
+        background: var(--surface); color: var(--ink);
+        font-size: 16px; font-weight: 600; text-align: right; font-variant-numeric: tabular-nums;
+      }
+      .field input:focus { outline: 2px solid var(--accent); outline-offset: 1px; border-color: transparent; }
+      .field .unit {
+        position: absolute; right: 14px; top: 50%; transform: translateY(-50%);
+        color: var(--ink-3); font-size: 14px; font-weight: 600; pointer-events: none;
+      }
+      .field .hint { margin-top: 5px; font-size: 12px; color: var(--ink-3); word-break: keep-all; }
+      .row-result {
+        display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: 16px; padding-top: 14px;
+        border-top: 1px dashed var(--line); font-size: 14px; color: var(--ink-2);
+      }
+      .row-result b { color: var(--ink); font-variant-numeric: tabular-nums; }
+      .row-result .profit-pos b { color: var(--accent-ink); }
+      .row-result .profit-neg b { color: var(--danger); }
+      .applied-tag {
+        display: inline-block; font-size: 11px; font-weight: 700; vertical-align: 1px;
+        background: var(--accent-soft); color: var(--accent-ink);
+        padding: 2px 7px; border-radius: 999px; margin-left: 6px;
+      }
+      .add-row-btn {
+        width: 100%; min-height: 52px; border-radius: 14px;
+        border: 1.5px dashed var(--line); background: transparent;
+        color: var(--ink-2); font-weight: 700; font-size: 15px;
+      }
+      .add-row-btn:hover { border-color: var(--accent); color: var(--accent-ink); }
+      .calc-how { margin-top: 16px; font-size: 13px; color: var(--ink-3); word-break: keep-all; }
+      .calc-how b { color: var(--ink-2); }
+
+      .summary {
+        background: var(--navy); color: #eef4ff; border-radius: var(--radius);
+        padding: 24px; align-self: start; position: sticky; top: 76px;
+      }
+      @media (max-width: 900px) { .summary { position: static; } }
+      .summary h3 { margin: 0 0 18px; font-size: 16px; font-weight: 800; letter-spacing: -0.01em; }
+      .sum-line { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 9px 0; font-size: 14px; color: #b9cbe6; }
+      .sum-line b { color: #eef4ff; font-variant-numeric: tabular-nums; font-size: 15px; white-space: nowrap; }
+      .sum-line.neg b { color: #ff9d9d; }
+      .sum-divider { border-top: 1px solid rgba(255,255,255,0.16); margin: 8px 0; }
+      .sum-total-label { font-size: 13px; font-weight: 700; color: #9db4d6; margin-top: 14px; }
+      .sum-total { font-size: clamp(34px, 6vw, 42px); font-weight: 800; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; line-height: 1.15; }
+      .sum-total small { font-size: 18px; font-weight: 700; color: #9db4d6; }
+      .sum-note { margin: 12px 0 0; font-size: 13px; color: #9db4d6; word-break: keep-all; }
+      .sum-note strong { color: #4fe0ab; }
+
+      /* ad slots: structure only, intentionally invisible until ads are placed */
+      .ad-slot { height: 0; overflow: hidden; }
+
+      /* ---------- checklist ---------- */
+      .check-shell {
+        background: var(--surface); border: 1px solid var(--line); border-radius: 24px;
+        box-shadow: var(--shadow); padding: 26px;
+      }
+      @media (max-width: 640px) { .check-shell { padding: 20px; } }
+      .progress-row { display: flex; align-items: center; gap: 14px; margin-bottom: 20px; }
+      .progress-track { flex: 1; height: 10px; border-radius: 999px; background: var(--surface-2); overflow: hidden; }
+      .progress-fill { height: 100%; width: 0%; background: var(--accent); border-radius: 999px; transition: width 0.3s ease; }
+      .progress-text { font-weight: 800; font-size: 15px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+      .check-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+      .check-item label {
+        display: flex; gap: 14px; align-items: flex-start; cursor: pointer;
+        border: 1px solid var(--line); border-radius: var(--radius); padding: 18px;
+        transition: border-color 0.15s ease, background 0.15s ease;
+      }
+      .check-item label:hover { border-color: var(--accent); }
+      .check-item input[type="checkbox"] {
+        appearance: none; flex: none; width: 26px; height: 26px; margin: 1px 0 0;
+        border: 2px solid var(--line); border-radius: 8px; background: var(--surface);
+        display: grid; place-items: center; cursor: pointer;
+      }
+      .check-item input[type="checkbox"]:checked { background: var(--accent); border-color: var(--accent); }
+      .check-item input[type="checkbox"]:checked::after {
+        content: ""; width: 12px; height: 7px;
+        border-left: 3px solid #fff; border-bottom: 3px solid #fff;
+        transform: rotate(-45deg) translate(1px, -1px);
+      }
+      .check-item input[type="checkbox"]:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+      .check-text { min-width: 0; }
+      .check-text .step { font-size: 12px; font-weight: 800; color: var(--accent-ink); letter-spacing: 0.04em; }
+      .check-text h3 { margin: 2px 0 4px; font-size: 16px; letter-spacing: -0.015em; word-break: keep-all; }
+      .check-text p { margin: 0; font-size: 14px; color: var(--ink-2); word-break: keep-all; }
+      .check-item.done label { background: var(--accent-soft); border-color: transparent; }
+      .check-item.done h3 { color: var(--ink-2); text-decoration: line-through; text-decoration-thickness: 1.5px; }
+      .check-done-msg { display: none; margin-top: 16px; padding: 14px 18px; border-radius: 14px; background: var(--accent-soft); color: var(--accent-ink); font-weight: 700; font-size: 15px; word-break: keep-all; }
+      .check-done-msg.show { display: block; }
+
+      /* ---------- coming soon ---------- */
+      .soon-grid { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 14px; }
+      @media (max-width: 900px) { .soon-grid { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+      @media (max-width: 520px) { .soon-grid { grid-template-columns: minmax(0,1fr); } }
+      .soon-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; }
+      .soon-card .soon-tag {
+        display: inline-block; font-size: 11px; font-weight: 800; letter-spacing: 0.03em;
+        color: var(--accent-ink); background: var(--accent-soft);
+        padding: 3px 9px; border-radius: 999px; margin-bottom: 12px;
+      }
+      .soon-card h3 { margin: 0 0 6px; font-size: 16px; letter-spacing: -0.015em; word-break: keep-all; }
+      .soon-card p { margin: 0; font-size: 14px; color: var(--ink-2); word-break: keep-all; }
+
+
+      /* ---------- 무료 기능 (손익표·업로드·리포트·일정) ---------- */
+      .tool-card {
+        background: var(--surface); border: 1px solid var(--line); border-radius: 24px;
+        box-shadow: var(--shadow); padding: 26px; margin-top: 18px; scroll-margin-top: 76px;
+      }
+      @media (max-width: 640px) { .tool-card { padding: 20px; } }
+      .tool-card h3 { margin: 0 0 6px; font-size: 19px; letter-spacing: -0.02em; word-break: keep-all; }
+      .tool-card .tool-desc { margin: 0 0 16px; color: var(--ink-2); font-size: 14px; word-break: keep-all; }
+      .table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+      table.profit-table { width: 100%; border-collapse: collapse; font-size: 14px; min-width: 620px; }
+      table.profit-table th, table.profit-table td {
+        padding: 10px 12px; border-bottom: 1px solid var(--line);
+        text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap;
+      }
+      table.profit-table th { color: var(--ink-2); font-weight: 700; background: var(--surface-2); }
+      table.profit-table th:first-child, table.profit-table td:first-child { text-align: left; font-weight: 700; }
+      table.profit-table tfoot td { font-weight: 800; border-top: 2px solid var(--line); border-bottom: none; }
+      td.pos { color: var(--accent-ink); font-weight: 700; }
+      td.neg { color: var(--danger); font-weight: 700; }
+      .tool-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+      .btn-tool {
+        display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+        min-height: 48px; padding: 0 20px; border-radius: 14px; border: 1px solid transparent;
+        background: var(--accent); color: #fff; font-weight: 700; font-size: 15px; text-decoration: none;
+      }
+      .btn-tool:hover { background: #00925d; }
+      .btn-tool.secondary { background: var(--surface-2); color: var(--ink); border-color: var(--line); }
+      .btn-tool.secondary:hover { border-color: var(--accent); color: var(--accent-ink); }
+      .upload-box {
+        border: 1.5px dashed var(--line); border-radius: var(--radius);
+        padding: 22px; text-align: center; background: var(--surface-2);
+      }
+      .upload-box p { margin: 0 0 14px; color: var(--ink-2); font-size: 14px; word-break: keep-all; }
+      .upload-status { margin-top: 14px; font-size: 14px; font-weight: 600; word-break: keep-all; display: none; }
+      .upload-status.show { display: block; }
+      .upload-status.ok { color: var(--accent-ink); }
+      .upload-status.err { color: var(--danger); }
+      .csv-example {
+        margin-top: 14px; text-align: left; background: var(--surface); border: 1px solid var(--line);
+        border-radius: 12px; padding: 14px 16px; font-size: 13px; color: var(--ink-2); overflow-x: auto;
+      }
+      .csv-example code { font-family: ui-monospace, Menlo, Consolas, monospace; white-space: pre; }
+      .timeline { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+      .timeline li {
+        display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px;
+        border: 1px solid var(--line); border-radius: var(--radius); padding: 18px;
+      }
+      .timeline .t-date { font-weight: 800; font-size: 16px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+      .timeline .t-body { flex: 1; min-width: 200px; }
+      .timeline .t-body h4 { margin: 0 0 2px; font-size: 16px; letter-spacing: -0.015em; word-break: keep-all; }
+      .timeline .t-body p { margin: 0; font-size: 14px; color: var(--ink-2); word-break: keep-all; }
+      a.soon-card { display: block; text-decoration: none; color: inherit; transition: border-color 0.15s ease; }
+      a.soon-card:hover { border-color: var(--accent); }
+      .soon-card .soon-go { display: inline-block; margin-top: 12px; font-size: 14px; font-weight: 700; color: var(--accent-ink); }
+
+      /* ---------- footer ---------- */
+      footer.site { margin-top: 64px; border-top: 1px solid var(--line); padding: 36px 0 48px; }
+      footer.site .foot-brand { font-weight: 800; font-size: 18px; margin-bottom: 14px; }
+      footer.site .foot-brand small { color: var(--accent); font-size: 13px; font-weight: 700; }
+      footer.site p { margin: 0 0 8px; font-size: 13px; color: var(--ink-3); max-width: 760px; word-break: keep-all; }
+      footer.site p b { color: var(--ink-2); }
+    
+      /* ---------- 도구 허브 · 개별 도구 ---------- */
+      .tool-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 14px; }
+      @media (max-width: 720px) { .tool-grid { grid-template-columns: minmax(0,1fr); } }
+      a.tool-link-card { display: block; text-decoration: none; color: inherit; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; box-shadow: var(--shadow); transition: border-color 0.15s ease, transform 0.12s ease; }
+      a.tool-link-card:hover { border-color: var(--accent); }
+      a.tool-link-card:active { transform: scale(0.99); }
+      .tool-link-card .tool-icon { width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; background: var(--accent-soft); color: var(--accent-ink); font-weight: 800; font-size: 17px; margin-bottom: 14px; }
+      .tool-link-card h3 { margin: 0 0 6px; font-size: 19px; letter-spacing: -0.02em; word-break: keep-all; }
+      .tool-link-card p { margin: 0; font-size: 14px; color: var(--ink-2); word-break: keep-all; }
+      .tool-link-card .soon-go { display: inline-block; margin-top: 14px; font-size: 14px; font-weight: 700; color: var(--accent-ink); }
+      .page-hero { padding: 44px 0 8px; }
+      .page-hero h1 { font-size: clamp(28px, 5.5vw, 42px); letter-spacing: -0.03em; margin: 0 0 10px; font-weight: 800; word-break: keep-all; }
+      .page-hero p { margin: 0; color: var(--ink-2); font-size: 16px; max-width: 680px; word-break: keep-all; }
+      .result-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 12px; margin-top: 18px; }
+      @media (max-width: 560px) { .result-grid { grid-template-columns: minmax(0,1fr); } }
+      .result-box { background: var(--surface-2); border-radius: 14px; padding: 16px 18px; }
+      .result-box .r-label { font-size: 13px; font-weight: 700; color: var(--ink-2); margin-bottom: 4px; }
+      .result-box .r-value { font-size: 24px; font-weight: 800; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; word-break: break-all; }
+      .result-box .r-value.pos { color: var(--accent-ink); }
+      .result-box .r-value.neg { color: var(--danger); }
+      .result-box .r-sub { font-size: 13px; color: var(--ink-3); margin-top: 2px; word-break: keep-all; }
+      .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 14px; }
+      @media (max-width: 560px) { .form-grid { grid-template-columns: minmax(0,1fr); } }
+      .form-section-title { font-size: 15px; font-weight: 800; margin: 22px 0 12px; letter-spacing: -0.01em; }
+      .form-section-title:first-child { margin-top: 0; }
+      .status-line { font-size: 13px; color: var(--ink-3); margin-top: 12px; word-break: keep-all; }
+      .status-line.err { color: var(--danger); font-weight: 600; }
+      td.kimchi-pos { color: var(--danger); font-weight: 800; }
+      td.kimchi-neg { color: var(--accent-ink); font-weight: 800; }
+      .other-tools { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+      .other-tools a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface); color: var(--ink-2); font-weight: 700; font-size: 14px; text-decoration: none; }
+      .other-tools a:hover { border-color: var(--accent); color: var(--accent-ink); }
+      @media (max-width: 720px) { nav.site-nav a { padding: 8px 6px; font-size: 13px; } nav.site-nav a:nth-child(3) { display: inline-flex; } }
+    </style>
+  <!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-6487DKXGX7"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-6487DKXGX7');
+</script>
+</head>
+  <body>
+    <header class="site">
+      <div class="wrap site-inner">
+        <a class="brand" href="/">호들계산기 <small>hodl.kr</small></a>
+        <nav class="site-nav" aria-label="도구 메뉴">
+          <a href="/average.html">물타기</a>
+          <a href="/profit.html">수익률</a>
+          <a href="/kimchi.html">김프</a>
+          <a href="/tax.html">코인 세금</a>
+        </nav>
+      </div>
+    </header>
+    <main class="wrap">
+      <div class="page-hero">
+        <h1>김프 계산기</h1>
+        <p>김치 프리미엄은 한국 거래소 가격이 해외보다 얼마나 비싼지를 나타냅니다. 업비트와 바이낸스 실시간 시세에 환율을 반영해 계산합니다.</p>
+      </div>
+
+      <section class="block" style="padding-top:28px" aria-labelledby="kimchi-title">
+        <h2 id="kimchi-title" style="position:absolute;left:-9999px">실시간 김프</h2>
+        <div class="tool-card" style="margin-top:0">
+          <h3>실시간 김프 (업비트 vs 바이낸스)</h3>
+          <p class="tool-desc">양수면 한국이 비싼 김프, 음수면 한국이 싼 역프입니다. 시세는 15초마다 자동으로 갱신됩니다.</p>
+          <div class="table-scroll">
+            <table class="profit-table" style="min-width:640px" aria-label="실시간 김프 표">
+              <thead>
+                <tr>
+                  <th scope="col">코인</th>
+                  <th scope="col">업비트 (원)</th>
+                  <th scope="col">바이낸스 (USDT)</th>
+                  <th scope="col">해외가 환산 (원)</th>
+                  <th scope="col">김프</th>
+                </tr>
+              </thead>
+              <tbody id="kimchi-body">
+                <tr><td colspan="5" style="text-align:center;color:var(--ink-3)">시세를 불러오는 중입니다…</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="tool-actions">
+            <button type="button" class="btn-tool secondary" id="refresh-btn">지금 새로고침</button>
+          </div>
+          <p class="status-line" id="kimchi-status" role="status">시세를 불러오는 중입니다…</p>
+          <p class="calc-how"><b>계산 방식</b> · 김프 = 업비트 가격 ÷ (바이낸스 가격 × 환율) − 1. 환율은 공개 환율 API의 달러·원 환율을 사용하며, 아래 수동 계산에서 직접 바꿀 수도 있습니다.</p>
+        </div>
+        <!-- 광고 슬롯 -->
+        <div class="ad-slot" id="ad-slot-kimchi" aria-hidden="true"></div>
+
+        <div class="tool-card">
+          <h3>수동 입력 계산</h3>
+          <p class="tool-desc">다른 코인이나 다른 거래소 가격으로 직접 계산할 때 사용하세요. 실시간 조회에 실패해도 이 계산은 동작합니다.</p>
+          <div class="form-grid">
+            <div class="field">
+              <label for="manual-krw">국내 거래소 가격</label>
+              <div class="input-wrap"><input id="manual-krw" type="text" inputmode="decimal" autocomplete="off" placeholder="0" /><span class="unit">원</span></div>
+            </div>
+            <div class="field">
+              <label for="manual-usd">해외 거래소 가격</label>
+              <div class="input-wrap"><input id="manual-usd" type="text" inputmode="decimal" autocomplete="off" placeholder="0" /><span class="unit">$</span></div>
+            </div>
+            <div class="field">
+              <label for="manual-fx">환율 (1달러)</label>
+              <div class="input-wrap"><input id="manual-fx" type="text" inputmode="decimal" autocomplete="off" placeholder="0" value="1,325" /><span class="unit">원</span></div>
+              <div class="hint" id="fx-hint">실시간 환율을 불러오면 자동으로 채워집니다. 직접 수정해도 됩니다.</div>
+            </div>
+            <div class="result-box" aria-live="polite">
+              <div class="r-label">김프</div>
+              <div class="r-value" id="out-manual-kimchi">—</div>
+              <div class="r-sub" id="out-manual-sub"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="notice-line" style="margin-top:18px">
+          <b>김프가 높다고 바로 차익거래가 되는 건 아닙니다.</b> 거래소 간 코인 이동 시간, 출금 수수료, 입출금 제한 때문에
+          실제로는 가격 차이가 그대로 수익이 되지 않는 경우가 많습니다.
+        </div>
+        <nav class="other-tools" aria-label="다른 계산기">
+          <a href="/average.html">물타기 계산기</a>
+          <a href="/profit.html">수익률·본전 계산기</a>
+          <a href="/tax.html">코인 세금 계산기</a>
+          <a href="/">계산기 모음</a>
+        </nav>
+      </section>
+    </main>
+
+    <footer class="site">
+      <div class="wrap">
+        <div class="foot-brand">호들계산기 <small>hodl.kr</small></div>
+        <p><b>본 계산기는 참고용 정보 제공 도구이며 투자·세무 자문이 아닙니다.</b> 계산 결과는 입력값과 공개 시세를 바탕으로 한 추정치로, 실제 체결 가격·신고 세액과 다를 수 있습니다. 중요한 의사결정 전에는 전문가와 상담하세요.</p>
+        <p>입력한 숫자는 사용자의 브라우저 안에서만 처리되며 서버로 전송되지 않습니다. 김프 계산기의 시세는 업비트·바이낸스 공개 API에서 불러옵니다.</p>
+        <p><a href="/average.html">물타기 계산기</a> · <a href="/profit.html">수익률 계산기</a> · <a href="/kimchi.html">김프 계산기</a> · <a href="/tax.html">코인 세금 계산기</a> · <a href="/privacy.html">개인정보처리방침</a></p>
+      </div>
+    </footer>
+    <script>
+      (function () {
+        "use strict";
+
+        function fmt(n, digits) {
+          digits = digits || 0;
+          var sign = n < 0 ? "-" : "";
+          return sign + Math.abs(n).toLocaleString("ko-KR", { minimumFractionDigits: digits, maximumFractionDigits: digits });
+        }
+        function fmtWon(n) { return fmt(Math.round(n)) + "원"; }
+        function parseNum(str) {
+          var cleaned = String(str == null ? "" : str).replace(/[^0-9.\-]/g, "");
+          var n = parseFloat(cleaned);
+          return isNaN(n) ? 0 : n;
+        }
+        function el(id) { return document.getElementById(id); }
+        function bindNumberInput(input, onChange) {
+          input.addEventListener("input", function () {
+            var raw = input.value.replace(/[^0-9.]/g, "");
+            var parts = raw.split(".");
+            if (parts.length > 2) raw = parts[0] + "." + parts.slice(1).join("");
+            var intPart = raw.split(".")[0];
+            var decPart = raw.split(".")[1];
+            var formatted = intPart ? Number(intPart).toLocaleString("ko-KR") : "";
+            input.value = decPart !== undefined ? formatted + "." + decPart : formatted;
+            onChange();
+          });
+        }
+
+        var COINS = [
+          { symbol: "BTC", name: "비트코인" },
+          { symbol: "ETH", name: "이더리움" },
+          { symbol: "XRP", name: "리플" },
+          { symbol: "SOL", name: "솔라나" },
+          { symbol: "DOGE", name: "도지코인" },
+          { symbol: "ADA", name: "에이다" }
+        ];
+        var fxRate = 0;
+        var fxTouched = false;
+
+        function setStatus(msg, isErr) {
+          var s = el("kimchi-status");
+          s.textContent = msg;
+          s.className = "status-line" + (isErr ? " err" : "");
+        }
+        function fetchJson(url) {
+          return Promise.resolve().then(function () { return fetch(url); }).then(function (res) {
+            if (!res.ok) throw new Error("HTTP " + res.status);
+            return res.json();
+          });
+        }
+        function priceFmt(n) {
+          if (n >= 1000) return fmt(Math.round(n));
+          if (n >= 100) return fmt(n, 1);
+          if (n >= 1) return fmt(n, 2);
+          return fmt(n, 4);
+        }
+
+        function loadKimchi() {
+          var markets = COINS.map(function (c) { return "KRW-" + c.symbol; }).join(",");
+          var symbols = encodeURIComponent(JSON.stringify(COINS.map(function (c) { return c.symbol + "USDT"; })));
+          var upbitP = fetchJson("https://api.upbit.com/v1/ticker?markets=" + markets);
+          /* 바이낸스 본 API는 일부 지역에서 차단되어 공개 데이터 미러를 우선 사용합니다 */
+          var binanceP = fetchJson("https://data-api.binance.vision/api/v3/ticker/price?symbols=" + symbols)
+            .catch(function () {
+              return fetchJson("https://api.binance.com/api/v3/ticker/price?symbols=" + symbols);
+            });
+          var fxP = fetchJson("https://open.er-api.com/v6/latest/USD")
+            .then(function (d) { return d && d.rates && d.rates.KRW ? d.rates.KRW : 0; })
+            .catch(function () { return 0; });
+
+          return Promise.all([upbitP, binanceP, fxP]).then(function (results) {
+            var upbit = results[0], binance = results[1], fx = results[2];
+            if (fx > 0) {
+              fxRate = fx;
+              if (!fxTouched) {
+                el("manual-fx").value = fmt(Math.round(fx));
+                el("fx-hint").textContent = "실시간 환율 " + fmt(fx, 1) + "원이 자동 입력됐습니다. 직접 수정해도 됩니다.";
+                manualCalc();
+              }
+            }
+            var useFx = fxRate > 0 ? fxRate : parseNum(el("manual-fx").value);
+            if (!useFx) throw new Error("fx");
+            var upbitMap = {}, binanceMap = {};
+            upbit.forEach(function (t) { upbitMap[t.market.replace("KRW-", "")] = t.trade_price; });
+            binance.forEach(function (t) { binanceMap[t.symbol.replace("USDT", "")] = parseFloat(t.price); });
+
+            var tbody = el("kimchi-body");
+            tbody.innerHTML = "";
+            COINS.forEach(function (coin) {
+              var krw = upbitMap[coin.symbol];
+              var usd = binanceMap[coin.symbol];
+              var tr = document.createElement("tr");
+              if (!krw || !usd) {
+                tr.innerHTML = "<td>" + coin.name + " (" + coin.symbol + ")</td>" +
+                  '<td colspan="4" style="text-align:center;color:var(--ink-3)">시세 없음</td>';
+                tbody.appendChild(tr);
+                return;
+              }
+              var converted = usd * useFx;
+              var kimchi = (krw / converted - 1) * 100;
+              var cells = [
+                coin.name + " (" + coin.symbol + ")",
+                priceFmt(krw) + "원",
+                priceFmt(usd) + " USDT",
+                priceFmt(converted) + "원",
+                (kimchi > 0 ? "+" : "") + fmt(kimchi, 2) + "%"
+              ];
+              cells.forEach(function (text, i) {
+                var td = document.createElement("td");
+                td.textContent = text;
+                if (i === 4) td.className = kimchi > 0 ? "kimchi-pos" : kimchi < 0 ? "kimchi-neg" : "";
+                tr.appendChild(td);
+              });
+              tbody.appendChild(tr);
+            });
+            var now = new Date();
+            setStatus("마지막 갱신 " + now.toLocaleTimeString("ko-KR") + " · 적용 환율 " + fmt(useFx, 1) + "원" +
+              (fx > 0 ? "" : " (환율 조회 실패로 수동 입력값 사용)"), false);
+          }).catch(function () {
+            setStatus("실시간 시세를 불러오지 못했습니다. 네트워크 상태를 확인하거나, 아래 수동 입력 계산을 사용해 주세요.", true);
+            var tbody = el("kimchi-body");
+            if (tbody.querySelector("td[colspan]")) {
+              tbody.innerHTML = '<tr><td colspan="5" style="text-align:center;color:var(--ink-3)">실시간 시세를 불러오지 못했습니다. 아래 수동 입력 계산을 사용해 주세요.</td></tr>';
+            }
+          });
+        }
+
+        function manualCalc() {
+          var krw = parseNum(el("manual-krw").value);
+          var usd = parseNum(el("manual-usd").value);
+          var fx = parseNum(el("manual-fx").value);
+          var out = el("out-manual-kimchi");
+          if (krw > 0 && usd > 0 && fx > 0) {
+            var converted = usd * fx;
+            var kimchi = (krw / converted - 1) * 100;
+            out.textContent = (kimchi > 0 ? "+" : "") + fmt(kimchi, 2) + "%";
+            out.className = "r-value " + (kimchi > 0 ? "neg" : kimchi < 0 ? "pos" : "");
+            el("out-manual-sub").textContent = kimchi >= 0
+              ? "국내가 해외 환산가 " + fmtWon(converted) + "보다 " + fmt(kimchi, 2) + "% 비쌉니다 (김프)"
+              : "국내가 해외 환산가 " + fmtWon(converted) + "보다 " + fmt(Math.abs(kimchi), 2) + "% 쌉니다 (역프)";
+          } else {
+            out.textContent = "—";
+            out.className = "r-value";
+            el("out-manual-sub").textContent = "국내 가격, 해외 가격, 환율을 입력하세요.";
+          }
+        }
+        ["manual-krw", "manual-usd"].forEach(function (id) { bindNumberInput(el(id), manualCalc); });
+        bindNumberInput(el("manual-fx"), function () { fxTouched = true; manualCalc(); });
+        el("refresh-btn").addEventListener("click", loadKimchi);
+
+        manualCalc();
+        loadKimchi();
+        setInterval(loadKimchi, 15000);
+      })();
+    </script>
+  </body>
+</html>

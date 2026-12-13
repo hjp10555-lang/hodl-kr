@@ -1,0 +1,601 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>수익률 계산기 — 수수료 반영 수익금·본전 회복 상승률 | 호들계산기 hodl.kr</title>
+    <meta name="description" content="무료 코인 수익률 계산기. 매수가·매도가·수량을 넣으면 거래 수수료를 반영한 실제 수익금과 수익률을 계산합니다. 하락 후 본전 회복에 필요한 상승률 표도 함께 제공합니다." />
+    <meta name="keywords" content="수익률 계산기, 코인 수익률 계산기, 본전 계산기, 수익금 계산, 수수료 계산기" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="수익률·본전 계산기 — 호들계산기" />
+    <meta property="og:description" content="수수료까지 반영한 진짜 수익률, 하락 후 본전 회복 상승률까지 무료로 계산하세요." />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+    <style>
+      :root {
+        color-scheme: light dark;
+        --bg: #f4f7fb;
+        --surface: #ffffff;
+        --surface-2: #eef3f9;
+        --ink: #0c1c33;
+        --ink-2: #43536b;
+        --ink-3: #72839c;
+        --line: #dde5f0;
+        --navy: #0a1e3c;
+        --navy-2: #10294f;
+        --accent: #00a86b;
+        --accent-ink: #00754a;
+        --accent-soft: #e2f5ec;
+        --danger: #d64545;
+        --danger-soft: #fdecec;
+        --radius: 18px;
+        --shadow: 0 10px 30px rgba(10, 30, 60, 0.08);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #081222;
+          --surface: #0e1e38;
+          --surface-2: #132845;
+          --ink: #eaf1fb;
+          --ink-2: #b3c2da;
+          --ink-3: #8195b3;
+          --line: #1e3557;
+          --navy: #0a1e3c;
+          --navy-2: #122c54;
+          --accent: #1fce8f;
+          --accent-ink: #4fe0ab;
+          --accent-soft: #0d2f26;
+          --danger: #ff7a7a;
+          --danger-soft: #3a1a1e;
+          --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+        }
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        * { transition: none !important; }
+      }
+      body {
+        margin: 0;
+        font-family: "Pretendard Variable", Pretendard, -apple-system, "Segoe UI", "Malgun Gothic", sans-serif;
+        background: var(--bg);
+        color: var(--ink);
+        line-height: 1.55;
+        -webkit-font-smoothing: antialiased;
+        padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+      }
+      button, input { font: inherit; }
+      button { cursor: pointer; }
+      .wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+
+      /* ---------- header ---------- */
+      header.site {
+        position: sticky; top: 0; z-index: 20;
+        background: color-mix(in srgb, var(--bg) 88%, transparent);
+        backdrop-filter: blur(10px);
+        border-bottom: 1px solid var(--line);
+      }
+      .site-inner { display: flex; align-items: center; justify-content: space-between; height: 56px; }
+      .brand { font-weight: 800; font-size: 20px; letter-spacing: -0.02em; color: var(--ink); text-decoration: none; }
+      .brand small { color: var(--accent); font-size: 13px; font-weight: 700; letter-spacing: 0; }
+      nav.site-nav { display: flex; gap: 4px; }
+      nav.site-nav a {
+        color: var(--ink-2); text-decoration: none; font-size: 14px; font-weight: 600;
+        padding: 8px 10px; border-radius: 10px; min-height: 36px; display: inline-flex; align-items: center;
+      }
+      nav.site-nav a:hover { background: var(--surface-2); color: var(--ink); }
+      @media (max-width: 560px) { nav.site-nav a:nth-child(3) { display: none; } }
+
+      /* ---------- hero ---------- */
+      .hero {
+        background: linear-gradient(150deg, var(--navy) 0%, var(--navy-2) 70%);
+        color: #eef4ff;
+        border-radius: 0 0 32px 32px;
+        padding: 52px 0 44px;
+      }
+      .badge-free {
+        display: inline-flex; align-items: center; gap: 6px;
+        background: rgba(31, 206, 143, 0.16); color: #4fe0ab;
+        border: 1px solid rgba(79, 224, 171, 0.4);
+        font-size: 13px; font-weight: 700;
+        padding: 5px 12px; border-radius: 999px;
+      }
+      .badge-free::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #4fe0ab; }
+      .hero h1 {
+        font-size: clamp(30px, 6vw, 50px); line-height: 1.22; letter-spacing: -0.03em;
+        margin: 18px 0 14px; font-weight: 800; word-break: keep-all;
+      }
+      .hero h1 em { font-style: normal; color: #4fe0ab; }
+      .hero p.lead { margin: 0 0 28px; color: #b9cbe6; font-size: clamp(15px, 2.6vw, 18px); max-width: 640px; word-break: keep-all; }
+      .hero-grid { display: grid; grid-template-columns: minmax(0,1.25fr) minmax(0,0.75fr); gap: 36px; align-items: center; }
+      @media (max-width: 820px) { .hero-grid { grid-template-columns: minmax(0,1fr); gap: 28px; } }
+      .cta-row { display: flex; gap: 10px; flex-wrap: wrap; }
+      .btn {
+        display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+        min-height: 50px; padding: 0 22px; border-radius: 14px;
+        font-weight: 700; font-size: 16px; text-decoration: none; border: 1px solid transparent;
+        transition: transform 0.12s ease, background 0.12s ease;
+      }
+      .btn:active { transform: scale(0.98); }
+      .btn-primary { background: var(--accent); color: #fff; }
+      .btn-primary:hover { background: #00925d; }
+      .btn-ghost { background: rgba(255,255,255,0.08); color: #eef4ff; border-color: rgba(255,255,255,0.25); }
+      .btn-ghost:hover { background: rgba(255,255,255,0.16); }
+
+      .countdown-card {
+        background: rgba(255, 255, 255, 0.06);
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        border-radius: var(--radius);
+        padding: 22px;
+      }
+      .countdown-card .cd-label { font-size: 13px; font-weight: 700; color: #9db4d6; letter-spacing: 0.02em; }
+      .countdown-card .cd-dday { font-size: 44px; font-weight: 800; letter-spacing: -0.03em; margin: 4px 0 2px; font-variant-numeric: tabular-nums; }
+      .countdown-card .cd-dday small { font-size: 18px; font-weight: 700; color: #9db4d6; }
+      .cd-units { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 16px; }
+      .cd-unit { background: rgba(4, 14, 30, 0.45); border-radius: 12px; padding: 10px 0 8px; text-align: center; }
+      .cd-unit b { display: block; font-size: 22px; font-variant-numeric: tabular-nums; letter-spacing: -0.01em; }
+      .cd-unit span { font-size: 11px; color: #9db4d6; font-weight: 600; }
+      .countdown-card .cd-note { margin: 14px 0 0; font-size: 13px; color: #9db4d6; word-break: keep-all; }
+
+      /* ---------- sections ---------- */
+      section.block { padding: 52px 0 8px; scroll-margin-top: 64px; }
+      .section-head { max-width: 680px; margin-bottom: 24px; }
+      .section-head h2 { font-size: clamp(24px, 4.5vw, 34px); letter-spacing: -0.025em; margin: 0 0 10px; font-weight: 800; word-break: keep-all; }
+      .section-head p { margin: 0; color: var(--ink-2); font-size: 16px; word-break: keep-all; }
+
+      .rule-grid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 14px; }
+      @media (max-width: 820px) { .rule-grid { grid-template-columns: minmax(0,1fr); } }
+      .rule-card {
+        background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+        padding: 24px; box-shadow: var(--shadow);
+      }
+      .rule-card .rule-num {
+        width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center;
+        background: var(--accent-soft); color: var(--accent-ink); font-weight: 800; font-size: 15px; margin-bottom: 14px;
+      }
+      .rule-card h3 { margin: 0 0 8px; font-size: 18px; letter-spacing: -0.02em; word-break: keep-all; }
+      .rule-card p { margin: 0; color: var(--ink-2); font-size: 15px; word-break: keep-all; }
+      .rule-card p b { color: var(--ink); }
+      .notice-line {
+        margin-top: 14px; padding: 14px 18px; border-radius: 14px;
+        background: var(--surface-2); color: var(--ink-2); font-size: 14px; word-break: keep-all;
+      }
+      .notice-line b { color: var(--ink); }
+
+      /* ---------- calculator ---------- */
+      .calc-shell {
+        background: var(--surface); border: 1px solid var(--line); border-radius: 24px;
+        box-shadow: var(--shadow); overflow: hidden;
+      }
+      .calc-body { padding: 26px; display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 30px; }
+      .calc-body > * { min-width: 0; }
+      @media (max-width: 900px) { .calc-body { grid-template-columns: minmax(0, 1fr); padding: 20px; gap: 24px; } }
+
+      .coin-row {
+        border: 1px solid var(--line); border-radius: var(--radius);
+        padding: 18px; margin-bottom: 14px; background: var(--surface);
+      }
+      .coin-row-head { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
+      .coin-name {
+        flex: 1; min-width: 0; min-height: 44px; padding: 0 14px;
+        border: 1px solid var(--line); border-radius: 12px;
+        background: var(--surface-2); color: var(--ink);
+        font-weight: 800; font-size: 16px; letter-spacing: -0.01em;
+      }
+      .coin-name:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+      .row-remove {
+        flex: none; width: 44px; height: 44px; border-radius: 12px;
+        border: 1px solid var(--line); background: var(--surface); color: var(--ink-3);
+        font-size: 18px; line-height: 1;
+      }
+      .row-remove:hover { color: var(--danger); border-color: var(--danger); }
+      .row-remove:disabled { opacity: 0.35; cursor: default; }
+      .field-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; }
+      .field { min-width: 0; }
+      @media (max-width: 520px) { .field-grid { grid-template-columns: minmax(0, 1fr); } }
+      .field label { display: block; font-size: 13px; font-weight: 700; color: var(--ink-2); margin-bottom: 6px; }
+      .field label .opt { color: var(--ink-3); font-weight: 600; }
+      .field .input-wrap { position: relative; }
+      .field input {
+        width: 100%; min-height: 48px; padding: 0 38px 0 14px;
+        border: 1px solid var(--line); border-radius: 12px;
+        background: var(--surface); color: var(--ink);
+        font-size: 16px; font-weight: 600; text-align: right; font-variant-numeric: tabular-nums;
+      }
+      .field input:focus { outline: 2px solid var(--accent); outline-offset: 1px; border-color: transparent; }
+      .field .unit {
+        position: absolute; right: 14px; top: 50%; transform: translateY(-50%);
+        color: var(--ink-3); font-size: 14px; font-weight: 600; pointer-events: none;
+      }
+      .field .hint { margin-top: 5px; font-size: 12px; color: var(--ink-3); word-break: keep-all; }
+      .row-result {
+        display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: 16px; padding-top: 14px;
+        border-top: 1px dashed var(--line); font-size: 14px; color: var(--ink-2);
+      }
+      .row-result b { color: var(--ink); font-variant-numeric: tabular-nums; }
+      .row-result .profit-pos b { color: var(--accent-ink); }
+      .row-result .profit-neg b { color: var(--danger); }
+      .applied-tag {
+        display: inline-block; font-size: 11px; font-weight: 700; vertical-align: 1px;
+        background: var(--accent-soft); color: var(--accent-ink);
+        padding: 2px 7px; border-radius: 999px; margin-left: 6px;
+      }
+      .add-row-btn {
+        width: 100%; min-height: 52px; border-radius: 14px;
+        border: 1.5px dashed var(--line); background: transparent;
+        color: var(--ink-2); font-weight: 700; font-size: 15px;
+      }
+      .add-row-btn:hover { border-color: var(--accent); color: var(--accent-ink); }
+      .calc-how { margin-top: 16px; font-size: 13px; color: var(--ink-3); word-break: keep-all; }
+      .calc-how b { color: var(--ink-2); }
+
+      .summary {
+        background: var(--navy); color: #eef4ff; border-radius: var(--radius);
+        padding: 24px; align-self: start; position: sticky; top: 76px;
+      }
+      @media (max-width: 900px) { .summary { position: static; } }
+      .summary h3 { margin: 0 0 18px; font-size: 16px; font-weight: 800; letter-spacing: -0.01em; }
+      .sum-line { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 9px 0; font-size: 14px; color: #b9cbe6; }
+      .sum-line b { color: #eef4ff; font-variant-numeric: tabular-nums; font-size: 15px; white-space: nowrap; }
+      .sum-line.neg b { color: #ff9d9d; }
+      .sum-divider { border-top: 1px solid rgba(255,255,255,0.16); margin: 8px 0; }
+      .sum-total-label { font-size: 13px; font-weight: 700; color: #9db4d6; margin-top: 14px; }
+      .sum-total { font-size: clamp(34px, 6vw, 42px); font-weight: 800; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; line-height: 1.15; }
+      .sum-total small { font-size: 18px; font-weight: 700; color: #9db4d6; }
+      .sum-note { margin: 12px 0 0; font-size: 13px; color: #9db4d6; word-break: keep-all; }
+      .sum-note strong { color: #4fe0ab; }
+
+      /* ad slots: structure only, intentionally invisible until ads are placed */
+      .ad-slot { height: 0; overflow: hidden; }
+
+      /* ---------- checklist ---------- */
+      .check-shell {
+        background: var(--surface); border: 1px solid var(--line); border-radius: 24px;
+        box-shadow: var(--shadow); padding: 26px;
+      }
+      @media (max-width: 640px) { .check-shell { padding: 20px; } }
+      .progress-row { display: flex; align-items: center; gap: 14px; margin-bottom: 20px; }
+      .progress-track { flex: 1; height: 10px; border-radius: 999px; background: var(--surface-2); overflow: hidden; }
+      .progress-fill { height: 100%; width: 0%; background: var(--accent); border-radius: 999px; transition: width 0.3s ease; }
+      .progress-text { font-weight: 800; font-size: 15px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+      .check-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+      .check-item label {
+        display: flex; gap: 14px; align-items: flex-start; cursor: pointer;
+        border: 1px solid var(--line); border-radius: var(--radius); padding: 18px;
+        transition: border-color 0.15s ease, background 0.15s ease;
+      }
+      .check-item label:hover { border-color: var(--accent); }
+      .check-item input[type="checkbox"] {
+        appearance: none; flex: none; width: 26px; height: 26px; margin: 1px 0 0;
+        border: 2px solid var(--line); border-radius: 8px; background: var(--surface);
+        display: grid; place-items: center; cursor: pointer;
+      }
+      .check-item input[type="checkbox"]:checked { background: var(--accent); border-color: var(--accent); }
+      .check-item input[type="checkbox"]:checked::after {
+        content: ""; width: 12px; height: 7px;
+        border-left: 3px solid #fff; border-bottom: 3px solid #fff;
+        transform: rotate(-45deg) translate(1px, -1px);
+      }
+      .check-item input[type="checkbox"]:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+      .check-text { min-width: 0; }
+      .check-text .step { font-size: 12px; font-weight: 800; color: var(--accent-ink); letter-spacing: 0.04em; }
+      .check-text h3 { margin: 2px 0 4px; font-size: 16px; letter-spacing: -0.015em; word-break: keep-all; }
+      .check-text p { margin: 0; font-size: 14px; color: var(--ink-2); word-break: keep-all; }
+      .check-item.done label { background: var(--accent-soft); border-color: transparent; }
+      .check-item.done h3 { color: var(--ink-2); text-decoration: line-through; text-decoration-thickness: 1.5px; }
+      .check-done-msg { display: none; margin-top: 16px; padding: 14px 18px; border-radius: 14px; background: var(--accent-soft); color: var(--accent-ink); font-weight: 700; font-size: 15px; word-break: keep-all; }
+      .check-done-msg.show { display: block; }
+
+      /* ---------- coming soon ---------- */
+      .soon-grid { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 14px; }
+      @media (max-width: 900px) { .soon-grid { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+      @media (max-width: 520px) { .soon-grid { grid-template-columns: minmax(0,1fr); } }
+      .soon-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; }
+      .soon-card .soon-tag {
+        display: inline-block; font-size: 11px; font-weight: 800; letter-spacing: 0.03em;
+        color: var(--accent-ink); background: var(--accent-soft);
+        padding: 3px 9px; border-radius: 999px; margin-bottom: 12px;
+      }
+      .soon-card h3 { margin: 0 0 6px; font-size: 16px; letter-spacing: -0.015em; word-break: keep-all; }
+      .soon-card p { margin: 0; font-size: 14px; color: var(--ink-2); word-break: keep-all; }
+
+
+      /* ---------- 무료 기능 (손익표·업로드·리포트·일정) ---------- */
+      .tool-card {
+        background: var(--surface); border: 1px solid var(--line); border-radius: 24px;
+        box-shadow: var(--shadow); padding: 26px; margin-top: 18px; scroll-margin-top: 76px;
+      }
+      @media (max-width: 640px) { .tool-card { padding: 20px; } }
+      .tool-card h3 { margin: 0 0 6px; font-size: 19px; letter-spacing: -0.02em; word-break: keep-all; }
+      .tool-card .tool-desc { margin: 0 0 16px; color: var(--ink-2); font-size: 14px; word-break: keep-all; }
+      .table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+      table.profit-table { width: 100%; border-collapse: collapse; font-size: 14px; min-width: 620px; }
+      table.profit-table th, table.profit-table td {
+        padding: 10px 12px; border-bottom: 1px solid var(--line);
+        text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap;
+      }
+      table.profit-table th { color: var(--ink-2); font-weight: 700; background: var(--surface-2); }
+      table.profit-table th:first-child, table.profit-table td:first-child { text-align: left; font-weight: 700; }
+      table.profit-table tfoot td { font-weight: 800; border-top: 2px solid var(--line); border-bottom: none; }
+      td.pos { color: var(--accent-ink); font-weight: 700; }
+      td.neg { color: var(--danger); font-weight: 700; }
+      .tool-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+      .btn-tool {
+        display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+        min-height: 48px; padding: 0 20px; border-radius: 14px; border: 1px solid transparent;
+        background: var(--accent); color: #fff; font-weight: 700; font-size: 15px; text-decoration: none;
+      }
+      .btn-tool:hover { background: #00925d; }
+      .btn-tool.secondary { background: var(--surface-2); color: var(--ink); border-color: var(--line); }
+      .btn-tool.secondary:hover { border-color: var(--accent); color: var(--accent-ink); }
+      .upload-box {
+        border: 1.5px dashed var(--line); border-radius: var(--radius);
+        padding: 22px; text-align: center; background: var(--surface-2);
+      }
+      .upload-box p { margin: 0 0 14px; color: var(--ink-2); font-size: 14px; word-break: keep-all; }
+      .upload-status { margin-top: 14px; font-size: 14px; font-weight: 600; word-break: keep-all; display: none; }
+      .upload-status.show { display: block; }
+      .upload-status.ok { color: var(--accent-ink); }
+      .upload-status.err { color: var(--danger); }
+      .csv-example {
+        margin-top: 14px; text-align: left; background: var(--surface); border: 1px solid var(--line);
+        border-radius: 12px; padding: 14px 16px; font-size: 13px; color: var(--ink-2); overflow-x: auto;
+      }
+      .csv-example code { font-family: ui-monospace, Menlo, Consolas, monospace; white-space: pre; }
+      .timeline { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+      .timeline li {
+        display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px;
+        border: 1px solid var(--line); border-radius: var(--radius); padding: 18px;
+      }
+      .timeline .t-date { font-weight: 800; font-size: 16px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+      .timeline .t-body { flex: 1; min-width: 200px; }
+      .timeline .t-body h4 { margin: 0 0 2px; font-size: 16px; letter-spacing: -0.015em; word-break: keep-all; }
+      .timeline .t-body p { margin: 0; font-size: 14px; color: var(--ink-2); word-break: keep-all; }
+      a.soon-card { display: block; text-decoration: none; color: inherit; transition: border-color 0.15s ease; }
+      a.soon-card:hover { border-color: var(--accent); }
+      .soon-card .soon-go { display: inline-block; margin-top: 12px; font-size: 14px; font-weight: 700; color: var(--accent-ink); }
+
+      /* ---------- footer ---------- */
+      footer.site { margin-top: 64px; border-top: 1px solid var(--line); padding: 36px 0 48px; }
+      footer.site .foot-brand { font-weight: 800; font-size: 18px; margin-bottom: 14px; }
+      footer.site .foot-brand small { color: var(--accent); font-size: 13px; font-weight: 700; }
+      footer.site p { margin: 0 0 8px; font-size: 13px; color: var(--ink-3); max-width: 760px; word-break: keep-all; }
+      footer.site p b { color: var(--ink-2); }
+    
+      /* ---------- 도구 허브 · 개별 도구 ---------- */
+      .tool-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 14px; }
+      @media (max-width: 720px) { .tool-grid { grid-template-columns: minmax(0,1fr); } }
+      a.tool-link-card { display: block; text-decoration: none; color: inherit; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; box-shadow: var(--shadow); transition: border-color 0.15s ease, transform 0.12s ease; }
+      a.tool-link-card:hover { border-color: var(--accent); }
+      a.tool-link-card:active { transform: scale(0.99); }
+      .tool-link-card .tool-icon { width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; background: var(--accent-soft); color: var(--accent-ink); font-weight: 800; font-size: 17px; margin-bottom: 14px; }
+      .tool-link-card h3 { margin: 0 0 6px; font-size: 19px; letter-spacing: -0.02em; word-break: keep-all; }
+      .tool-link-card p { margin: 0; font-size: 14px; color: var(--ink-2); word-break: keep-all; }
+      .tool-link-card .soon-go { display: inline-block; margin-top: 14px; font-size: 14px; font-weight: 700; color: var(--accent-ink); }
+      .page-hero { padding: 44px 0 8px; }
+      .page-hero h1 { font-size: clamp(28px, 5.5vw, 42px); letter-spacing: -0.03em; margin: 0 0 10px; font-weight: 800; word-break: keep-all; }
+      .page-hero p { margin: 0; color: var(--ink-2); font-size: 16px; max-width: 680px; word-break: keep-all; }
+      .result-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 12px; margin-top: 18px; }
+      @media (max-width: 560px) { .result-grid { grid-template-columns: minmax(0,1fr); } }
+      .result-box { background: var(--surface-2); border-radius: 14px; padding: 16px 18px; }
+      .result-box .r-label { font-size: 13px; font-weight: 700; color: var(--ink-2); margin-bottom: 4px; }
+      .result-box .r-value { font-size: 24px; font-weight: 800; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; word-break: break-all; }
+      .result-box .r-value.pos { color: var(--accent-ink); }
+      .result-box .r-value.neg { color: var(--danger); }
+      .result-box .r-sub { font-size: 13px; color: var(--ink-3); margin-top: 2px; word-break: keep-all; }
+      .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 14px; }
+      @media (max-width: 560px) { .form-grid { grid-template-columns: minmax(0,1fr); } }
+      .form-section-title { font-size: 15px; font-weight: 800; margin: 22px 0 12px; letter-spacing: -0.01em; }
+      .form-section-title:first-child { margin-top: 0; }
+      .status-line { font-size: 13px; color: var(--ink-3); margin-top: 12px; word-break: keep-all; }
+      .status-line.err { color: var(--danger); font-weight: 600; }
+      td.kimchi-pos { color: var(--danger); font-weight: 800; }
+      td.kimchi-neg { color: var(--accent-ink); font-weight: 800; }
+      .other-tools { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+      .other-tools a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface); color: var(--ink-2); font-weight: 700; font-size: 14px; text-decoration: none; }
+      .other-tools a:hover { border-color: var(--accent); color: var(--accent-ink); }
+      @media (max-width: 720px) { nav.site-nav a { padding: 8px 6px; font-size: 13px; } nav.site-nav a:nth-child(3) { display: inline-flex; } }
+    </style>
+  <!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-6487DKXGX7"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-6487DKXGX7');
+</script>
+</head>
+  <body>
+    <header class="site">
+      <div class="wrap site-inner">
+        <a class="brand" href="/">호들계산기 <small>hodl.kr</small></a>
+        <nav class="site-nav" aria-label="도구 메뉴">
+          <a href="/average.html">물타기</a>
+          <a href="/profit.html">수익률</a>
+          <a href="/kimchi.html">김프</a>
+          <a href="/tax.html">코인 세금</a>
+        </nav>
+      </div>
+    </header>
+    <main class="wrap">
+      <div class="page-hero">
+        <h1>수익률·본전 계산기</h1>
+        <p>매수가와 매도가를 넣으면 거래 수수료까지 반영한 실제 수익금과 수익률을 계산합니다. 입력한 숫자는 이 브라우저 안에서만 처리됩니다.</p>
+      </div>
+
+      <section class="block" style="padding-top:28px" aria-labelledby="profit-title">
+        <h2 id="profit-title" style="position:absolute;left:-9999px">수익률 계산</h2>
+        <div class="tool-card" style="margin-top:0">
+          <div class="form-grid">
+            <div class="field">
+              <label for="buy-price">매수가 (평단)</label>
+              <div class="input-wrap"><input id="buy-price" type="text" inputmode="decimal" autocomplete="off" placeholder="0" value="10,000" /><span class="unit">원</span></div>
+            </div>
+            <div class="field">
+              <label for="sell-price">매도가 (현재가)</label>
+              <div class="input-wrap"><input id="sell-price" type="text" inputmode="decimal" autocomplete="off" placeholder="0" value="12,000" /><span class="unit">원</span></div>
+            </div>
+            <div class="field">
+              <label for="qty">수량 <span class="opt">(투자금액과 둘 중 하나)</span></label>
+              <div class="input-wrap"><input id="qty" type="text" inputmode="decimal" autocomplete="off" placeholder="0" value="100" /><span class="unit">개</span></div>
+            </div>
+            <div class="field">
+              <label for="invest">투자금액 <span class="opt">(수량과 둘 중 하나)</span></label>
+              <div class="input-wrap"><input id="invest" type="text" inputmode="decimal" autocomplete="off" placeholder="0" /><span class="unit">원</span></div>
+              <div class="hint">수량과 투자금액을 모두 넣으면 수량을 우선합니다.</div>
+            </div>
+            <div class="field">
+              <label for="fee-rate">거래 수수료율 <span class="opt">(매수·매도 각각)</span></label>
+              <div class="input-wrap"><input id="fee-rate" type="text" inputmode="decimal" autocomplete="off" placeholder="0.05" value="0.05" /><span class="unit">%</span></div>
+              <div class="hint">업비트·빗썸 원화마켓 기본 수수료는 0.05%입니다.</div>
+            </div>
+          </div>
+          <div class="result-grid" aria-live="polite">
+            <div class="result-box"><div class="r-label">수익금 (수수료 반영)</div><div class="r-value" id="out-profit">—</div><div class="r-sub" id="out-profit-sub"></div></div>
+            <div class="result-box"><div class="r-label">수익률 (수수료 반영)</div><div class="r-value" id="out-rate">—</div><div class="r-sub" id="out-rate-sub"></div></div>
+            <div class="result-box"><div class="r-label">총 매수금액</div><div class="r-value" id="out-buy-total">—</div><div class="r-sub" id="out-buy-sub"></div></div>
+            <div class="result-box"><div class="r-label">총 매도금액</div><div class="r-value" id="out-sell-total">—</div><div class="r-sub" id="out-sell-sub"></div></div>
+          </div>
+          <p class="calc-how"><b>계산 방식</b> · 수익금 = 매도금액 × (1 − 수수료율) − 매수금액 × (1 + 수수료율). 세금은 반영하지 않았습니다. 세금이 궁금하면 <a href="/tax.html">코인 세금 계산기</a>를 보세요.</p>
+        </div>
+        <!-- 광고 슬롯 -->
+        <div class="ad-slot" id="ad-slot-profit" aria-hidden="true"></div>
+
+        <div class="tool-card">
+          <h3>하락 후 본전 회복에 필요한 상승률</h3>
+          <p class="tool-desc">떨어진 만큼 오르면 본전이 아닙니다. -50% 하락은 +100% 상승해야 겨우 본전입니다.</p>
+          <div class="table-scroll">
+            <table class="profit-table" style="min-width:420px" aria-label="본전 회복 상승률 표">
+              <thead>
+                <tr><th scope="col">하락률</th><th scope="col">본전 회복 필요 상승률</th><th scope="col">예시 (100만 원 →)</th></tr>
+              </thead>
+              <tbody id="recovery-body"></tbody>
+            </table>
+          </div>
+          <div class="form-grid" style="margin-top:20px">
+            <div class="field">
+              <label for="drop-rate">내 하락률로 계산하기</label>
+              <div class="input-wrap"><input id="drop-rate" type="text" inputmode="decimal" autocomplete="off" placeholder="예: 30" value="30" /><span class="unit">%</span></div>
+              <div class="hint">평단 대비 현재 하락률을 양수로 넣으세요.</div>
+            </div>
+            <div class="result-box" aria-live="polite">
+              <div class="r-label">본전까지 필요한 상승률</div>
+              <div class="r-value" id="out-recovery">—</div>
+              <div class="r-sub" id="out-recovery-sub"></div>
+            </div>
+          </div>
+        </div>
+
+        <nav class="other-tools" aria-label="다른 계산기">
+          <a href="/average.html">물타기 계산기</a>
+          <a href="/kimchi.html">김프 계산기</a>
+          <a href="/tax.html">코인 세금 계산기</a>
+          <a href="/">계산기 모음</a>
+        </nav>
+      </section>
+    </main>
+
+    <footer class="site">
+      <div class="wrap">
+        <div class="foot-brand">호들계산기 <small>hodl.kr</small></div>
+        <p><b>본 계산기는 참고용 정보 제공 도구이며 투자·세무 자문이 아닙니다.</b> 계산 결과는 입력값과 공개 시세를 바탕으로 한 추정치로, 실제 체결 가격·신고 세액과 다를 수 있습니다. 중요한 의사결정 전에는 전문가와 상담하세요.</p>
+        <p>입력한 숫자는 사용자의 브라우저 안에서만 처리되며 서버로 전송되지 않습니다. 김프 계산기의 시세는 업비트·바이낸스 공개 API에서 불러옵니다.</p>
+        <p><a href="/average.html">물타기 계산기</a> · <a href="/profit.html">수익률 계산기</a> · <a href="/kimchi.html">김프 계산기</a> · <a href="/tax.html">코인 세금 계산기</a> · <a href="/privacy.html">개인정보처리방침</a></p>
+      </div>
+    </footer>
+    <script>
+      (function () {
+        "use strict";
+
+        function fmt(n, digits) {
+          digits = digits || 0;
+          var sign = n < 0 ? "-" : "";
+          return sign + Math.abs(n).toLocaleString("ko-KR", { minimumFractionDigits: digits, maximumFractionDigits: digits });
+        }
+        function fmtWon(n) { return fmt(Math.round(n)) + "원"; }
+        function parseNum(str) {
+          var cleaned = String(str == null ? "" : str).replace(/[^0-9.\-]/g, "");
+          var n = parseFloat(cleaned);
+          return isNaN(n) ? 0 : n;
+        }
+        function el(id) { return document.getElementById(id); }
+        function bindNumberInput(input, onChange) {
+          input.addEventListener("input", function () {
+            var raw = input.value.replace(/[^0-9.]/g, "");
+            var parts = raw.split(".");
+            if (parts.length > 2) raw = parts[0] + "." + parts.slice(1).join("");
+            var intPart = raw.split(".")[0];
+            var decPart = raw.split(".")[1];
+            var formatted = intPart ? Number(intPart).toLocaleString("ko-KR") : "";
+            input.value = decPart !== undefined ? formatted + "." + decPart : formatted;
+            onChange();
+          });
+        }
+
+        ["buy-price", "sell-price", "qty", "invest", "fee-rate", "drop-rate"].forEach(function (id) {
+          bindNumberInput(el(id), recalc);
+        });
+
+        function recalc() {
+          var buy = parseNum(el("buy-price").value);
+          var sell = parseNum(el("sell-price").value);
+          var qty = parseNum(el("qty").value);
+          var invest = parseNum(el("invest").value);
+          if (qty <= 0 && invest > 0 && buy > 0) qty = invest / buy;
+          var feeRate = parseNum(el("fee-rate").value) / 100;
+
+          var buyTotal = buy * qty;
+          var sellTotal = sell * qty;
+          var buyFee = buyTotal * feeRate;
+          var sellFee = sellTotal * feeRate;
+          var profit = sellTotal - sellFee - (buyTotal + buyFee);
+          var base = buyTotal + buyFee;
+          var rate = base > 0 ? profit / base * 100 : 0;
+          var grossRate = buy > 0 ? (sell / buy - 1) * 100 : 0;
+          var valid = buy > 0 && sell > 0 && qty > 0;
+
+          var profitEl = el("out-profit"), rateEl = el("out-rate");
+          profitEl.textContent = valid ? (profit > 0 ? "+" : "") + fmtWon(profit) : "—";
+          profitEl.className = "r-value " + (valid ? (profit > 0 ? "pos" : profit < 0 ? "neg" : "") : "");
+          el("out-profit-sub").textContent = valid ? "수수료 합계 " + fmtWon(buyFee + sellFee) + " 차감" : "";
+          rateEl.textContent = valid ? (rate > 0 ? "+" : "") + fmt(rate, 2) + "%" : "—";
+          rateEl.className = "r-value " + (valid ? (rate > 0 ? "pos" : rate < 0 ? "neg" : "") : "");
+          el("out-rate-sub").textContent = valid ? "수수료 제외 시 " + (grossRate > 0 ? "+" : "") + fmt(grossRate, 2) + "%" : "";
+          el("out-buy-total").textContent = valid ? fmtWon(buyTotal) : "—";
+          el("out-buy-sub").textContent = valid ? fmt(qty, qty % 1 ? 4 : 0) + "개 × " + fmtWon(buy) : "";
+          el("out-sell-total").textContent = valid ? fmtWon(sellTotal) : "—";
+          el("out-sell-sub").textContent = valid ? fmt(qty, qty % 1 ? 4 : 0) + "개 × " + fmtWon(sell) : "";
+
+          var drop = parseNum(el("drop-rate").value);
+          var recEl = el("out-recovery");
+          if (drop > 0 && drop < 100) {
+            var need = drop / (100 - drop) * 100;
+            recEl.textContent = "+" + fmt(need, 1) + "%";
+            el("out-recovery-sub").textContent = "-" + fmt(drop, 1) + "% 하락 후 본전까지";
+          } else {
+            recEl.textContent = "—";
+            el("out-recovery-sub").textContent = drop >= 100 ? "100% 하락은 회복이 불가능합니다." : "";
+          }
+        }
+
+        var drops = [5, 10, 20, 30, 50, 70, 90];
+        var tbody = el("recovery-body");
+        drops.forEach(function (d) {
+          var need = d / (100 - d) * 100;
+          var tr = document.createElement("tr");
+          ["-" + d + "%", "+" + fmt(need, 1) + "%", fmtWon(1000000 * (1 - d / 100)) + "에서 본전 100만 원"].forEach(function (text, i) {
+            var td = document.createElement("td");
+            td.textContent = text;
+            if (i === 0) td.className = "neg";
+            if (i === 1) td.className = "pos";
+            tr.appendChild(td);
+          });
+          tbody.appendChild(tr);
+        });
+        recalc();
+      })();
+    </script>
+  </body>
+</html>
