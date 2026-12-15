@@ -6,11 +6,11 @@
     <meta name="color-scheme" content="light dark" />
     <link rel="icon" href="data:," />
     <title>물타기 계산기 — 추가 매수 평단 계산 | 호들계산기 hodl.kr</title>
-    <meta name="description" content="무료 물타기 계산기. 현재 보유수량과 평단, 추가 매수 금액을 넣으면 새 평단과 본전까지 필요한 상승률을 바로 계산합니다. 목표 평단까지 얼마를 더 사야 하는지 역산도 가능합니다." />
+    <meta name="description" content="무료 물타기 계산기. 코인을 고르고 내 평단만 넣으면 현재 시세가 자동으로 들어가고, 평단 -20%·-50%까지 몇 개를 더 사야 하는지 바로 보여줍니다." />
     <meta name="keywords" content="물타기 계산기, 평단 계산기, 추가 매수 계산기, 평균 매수가, 본전 계산기" />
     <meta property="og:type" content="website" />
     <meta property="og:title" content="물타기 계산기 — 호들계산기" />
-    <meta property="og:description" content="추가 매수하면 평단이 얼마가 될까? 목표 평단 역산까지 무료로 계산하세요." />
+    <meta property="og:description" content="내 평단만 넣으면 현재 시세 자동 조회, -20%·-50%까지 몇 개 더 사야 하는지 바로 계산하세요." />
     <link rel="canonical" href="https://hodl.kr/average.html" />
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
     <style>
@@ -423,6 +423,58 @@
       .faq-item { border-top: 1px solid var(--line); padding: 18px 0 4px; }
       .faq-item h3 { margin: 0 0 8px; font-size: 16.5px; }
       .faq-item h3::before { content: "Q. "; color: var(--accent-ink); font-weight: 800; }
+
+      /* ---------- 단순 물타기 ---------- */
+      .coin-btns { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+      .coin-btn {
+        min-height: 48px; padding: 0 18px; border-radius: 999px;
+        border: 1.5px solid var(--line); background: var(--surface);
+        color: var(--ink-2); font-weight: 800; font-size: 16px;
+      }
+      .coin-btn:hover { border-color: var(--accent); color: var(--accent-ink); }
+      .coin-btn.active { background: var(--navy); border-color: var(--navy); color: #fff; }
+      .price-box {
+        background: var(--navy); color: #eef4ff; border-radius: var(--radius);
+        padding: 20px 22px; margin-bottom: 20px;
+      }
+      .price-box .p-label { font-size: 13px; font-weight: 700; color: #9db4d6; }
+      .price-box .p-value { font-size: clamp(30px, 7vw, 40px); font-weight: 800; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; line-height: 1.2; word-break: break-all; }
+      .price-box .p-value small { font-size: 17px; font-weight: 700; color: #9db4d6; }
+      .price-box .p-status { font-size: 13px; color: #9db4d6; margin-top: 4px; word-break: keep-all; }
+      .price-box .p-status.err { color: #ff9d9d; font-weight: 700; }
+      .manual-price { margin-bottom: 20px; display: none; }
+      .manual-price.show { display: block; }
+      .big-field label { font-size: 15px; }
+      .big-field input { min-height: 60px; font-size: 22px; font-weight: 800; border-radius: 14px; }
+      .loss-line {
+        margin: 22px 0 6px; padding: 16px 18px; border-radius: 14px;
+        background: var(--surface-2); font-size: 17px; font-weight: 700; word-break: keep-all;
+      }
+      .loss-line .loss-pct { font-size: 24px; font-weight: 800; font-variant-numeric: tabular-nums; }
+      .loss-line .neg { color: var(--danger); }
+      .loss-line .pos { color: var(--accent-ink); }
+      .target-title { font-size: 16px; font-weight: 800; margin: 20px 0 4px; letter-spacing: -0.01em; }
+      .target-sub { font-size: 13px; color: var(--ink-3); margin: 0 0 12px; word-break: keep-all; }
+      .target-list { display: grid; gap: 10px; }
+      .target-row {
+        display: grid; grid-template-columns: 118px minmax(0,1fr) minmax(0,1fr);
+        gap: 6px 14px; align-items: center;
+        border: 1px solid var(--line); border-radius: var(--radius); padding: 16px 18px;
+      }
+      @media (max-width: 560px) {
+        .target-row { grid-template-columns: 92px minmax(0,1fr); }
+        .target-row .t-amount { grid-column: 2; }
+      }
+      .target-row .t-goal { font-size: 19px; font-weight: 800; letter-spacing: -0.02em; }
+      .target-row .t-goal small { display: block; font-size: 12.5px; font-weight: 600; color: var(--ink-3); font-variant-numeric: tabular-nums; }
+      .target-row .t-qty { font-size: 21px; font-weight: 800; font-variant-numeric: tabular-nums; word-break: break-all; }
+      .target-row .t-qty small { font-size: 13px; font-weight: 700; color: var(--ink-3); }
+      .target-row .t-amount { font-size: 17px; font-weight: 700; color: var(--ink-2); font-variant-numeric: tabular-nums; word-break: break-all; }
+      .target-row .t-amount small { display: block; font-size: 12.5px; font-weight: 600; color: var(--ink-3); }
+      .target-row.impossible { background: var(--surface-2); }
+      .target-row.impossible .t-qty { color: var(--ink-3); font-size: 16px; }
+      .target-row.done { background: var(--accent-soft); border-color: transparent; }
+      .target-row.done .t-qty { color: var(--accent-ink); font-size: 16px; }
     </style>
   <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-6487DKXGX7"></script>
@@ -448,75 +500,54 @@
     <main class="wrap">
       <div class="page-hero">
         <h1>물타기 계산기</h1>
-        <p>지금 평단에서 얼마를 더 사면 평단이 어디까지 내려가는지, 본전까지 몇 % 올라야 하는지 바로 계산합니다. 입력한 숫자는 이 브라우저 안에서만 처리됩니다.</p>
+        <p>코인 고르고 <b>내 평단만 넣으면</b> 현재 시세가 자동으로 들어가고, 평단을 -20%·-50%까지 낮추려면 몇 개를 더 사야 하는지 바로 보여줍니다.</p>
       </div>
 
       <section class="block" style="padding-top:28px" aria-labelledby="avg-title">
         <h2 id="avg-title" style="position:absolute;left:-9999px">물타기 평단 계산</h2>
         <div class="tool-card" style="margin-top:0">
-          <div class="form-section-title">현재 보유</div>
+          <div class="form-section-title">1. 코인 고르기</div>
+          <div class="coin-btns" id="coin-btns" role="group" aria-label="코인 선택">
+            <button type="button" class="coin-btn active" data-coin="BTC">BTC 비트코인</button>
+            <button type="button" class="coin-btn" data-coin="ETH">ETH 이더리움</button>
+            <button type="button" class="coin-btn" data-coin="XRP">XRP 리플</button>
+            <button type="button" class="coin-btn" data-coin="SOL">SOL 솔라나</button>
+            <button type="button" class="coin-btn" data-coin="DOGE">DOGE 도지</button>
+            <button type="button" class="coin-btn" data-coin="ADA">ADA 에이다</button>
+            <button type="button" class="coin-btn" data-coin="MANUAL">직접 입력</button>
+          </div>
+
+          <div class="price-box" aria-live="polite">
+            <div class="p-label" id="price-label">BTC 현재가 (업비트)</div>
+            <div class="p-value" id="price-value">불러오는 중…</div>
+            <div class="p-status" id="price-status">15초마다 자동으로 갱신됩니다.</div>
+          </div>
+
+          <div class="field manual-price" id="manual-price-wrap">
+            <label for="manual-price">현재 가격 직접 입력</label>
+            <div class="input-wrap"><input id="manual-price" type="text" inputmode="decimal" autocomplete="off" placeholder="0" /><span class="unit">원</span></div>
+          </div>
+
+          <div class="form-section-title">2. 내 평단 넣기</div>
           <div class="form-grid">
-            <div class="field">
-              <label for="cur-qty">보유 수량</label>
-              <div class="input-wrap"><input id="cur-qty" type="text" inputmode="decimal" autocomplete="off" placeholder="0" value="100" /><span class="unit">개</span></div>
+            <div class="field big-field">
+              <label for="my-avg">내 평단 (평균 매수가)</label>
+              <div class="input-wrap"><input id="my-avg" type="text" inputmode="decimal" autocomplete="off" placeholder="0" /><span class="unit">원</span></div>
             </div>
-            <div class="field">
-              <label for="cur-avg">현재 평단 (평균 매수가)</label>
-              <div class="input-wrap"><input id="cur-avg" type="text" inputmode="decimal" autocomplete="off" placeholder="0" value="10,000" /><span class="unit">원</span></div>
-            </div>
-          </div>
-          <div class="form-section-title">추가 매수</div>
-          <div class="form-grid">
-            <div class="field">
-              <label for="add-price">추가 매수 가격</label>
-              <div class="input-wrap"><input id="add-price" type="text" inputmode="decimal" autocomplete="off" placeholder="0" value="5,000" /><span class="unit">원</span></div>
-              <div class="hint">보통 지금 시장 가격을 넣습니다.</div>
-            </div>
-            <div class="field">
-              <label for="add-amount">추가 매수 금액 <span class="opt">(수량과 둘 중 하나)</span></label>
-              <div class="input-wrap"><input id="add-amount" type="text" inputmode="decimal" autocomplete="off" placeholder="0" /><span class="unit">원</span></div>
-            </div>
-            <div class="field">
-              <label for="add-qty">추가 매수 수량 <span class="opt">(금액과 둘 중 하나)</span></label>
-              <div class="input-wrap"><input id="add-qty" type="text" inputmode="decimal" autocomplete="off" placeholder="0" value="100" /><span class="unit">개</span></div>
-              <div class="hint">금액과 수량을 모두 넣으면 수량을 우선합니다.</div>
-            </div>
-            <div class="field">
-              <label for="now-price">현재 가격 <span class="opt">(선택)</span></label>
-              <div class="input-wrap"><input id="now-price" type="text" inputmode="decimal" autocomplete="off" placeholder="비우면 추가 매수가와 동일" /><span class="unit">원</span></div>
-              <div class="hint">본전까지 필요한 상승률 계산에 씁니다.</div>
+            <div class="field big-field">
+              <label for="my-qty">보유 수량 <span class="opt">(비우면 1개)</span></label>
+              <div class="input-wrap"><input id="my-qty" type="text" inputmode="decimal" autocomplete="off" placeholder="1" value="1" /><span class="unit">개</span></div>
             </div>
           </div>
-          <div class="result-grid" aria-live="polite">
-            <div class="result-box"><div class="r-label">새 평단</div><div class="r-value" id="out-new-avg">—</div><div class="r-sub" id="out-avg-change"></div></div>
-            <div class="result-box"><div class="r-label">총 보유 수량</div><div class="r-value" id="out-total-qty">—</div><div class="r-sub" id="out-add-qty"></div></div>
-            <div class="result-box"><div class="r-label">총 투자금</div><div class="r-value" id="out-total-invest">—</div><div class="r-sub" id="out-add-amount"></div></div>
-            <div class="result-box"><div class="r-label">본전까지 필요한 상승률</div><div class="r-value" id="out-breakeven">—</div><div class="r-sub" id="out-breakeven-sub"></div></div>
-          </div>
-          <p class="calc-how"><b>계산 방식</b> · 새 평단 = (기존 수량 × 기존 평단 + 추가 수량 × 추가 매수가) ÷ 전체 수량. 수수료는 반영하지 않았습니다.</p>
+
+          <div class="loss-line" id="loss-line" aria-live="polite">내 평단을 넣으면 바로 계산해 드려요.</div>
+
+          <div class="target-title">평단을 이만큼 낮추려면, 지금 가격에 몇 개 더 사야 할까?</div>
+          <p class="target-sub">추가 매수는 현재가로 산다고 가정합니다. 수수료는 반영하지 않았습니다.</p>
+          <div class="target-list" id="target-list" aria-live="polite"></div>
         </div>
         <!-- 광고 슬롯 -->
         <div class="ad-slot" id="ad-slot-average" aria-hidden="true"></div>
-
-        <div class="tool-card">
-          <h3>목표 평단 역산</h3>
-          <p class="tool-desc">평단을 목표까지 낮추려면 지금 가격에 얼마를 더 사야 하는지 계산합니다. 위의 현재 보유 수량·평단을 그대로 사용합니다.</p>
-          <div class="form-grid">
-            <div class="field">
-              <label for="target-avg">목표 평단</label>
-              <div class="input-wrap"><input id="target-avg" type="text" inputmode="decimal" autocomplete="off" placeholder="0" value="7,500" /><span class="unit">원</span></div>
-            </div>
-            <div class="field">
-              <label for="target-price">매수 가격 <span class="opt">(선택)</span></label>
-              <div class="input-wrap"><input id="target-price" type="text" inputmode="decimal" autocomplete="off" placeholder="비우면 추가 매수가와 동일" /><span class="unit">원</span></div>
-            </div>
-          </div>
-          <div class="result-grid" aria-live="polite">
-            <div class="result-box"><div class="r-label">더 사야 할 수량</div><div class="r-value" id="out-target-qty">—</div></div>
-            <div class="result-box"><div class="r-label">더 사야 할 금액</div><div class="r-value" id="out-target-amount">—</div><div class="r-sub" id="out-target-sub"></div></div>
-          </div>
-          <p class="status-line" id="target-note"></p>
-        </div>
 
         <div class="notice-line" style="margin-top:18px">
           <b>물타기 전에 한 번만 더 생각하세요.</b> 평단이 내려가는 만큼 투자금과 위험도 함께 커집니다.
@@ -529,7 +560,7 @@
           <a href="/">계산기 모음</a>
         </nav>
       </section>
-    
+
       <article class="guide-content" aria-labelledby="guide-avg-title">
         <h2 id="guide-avg-title">물타기(추가 매수) 평단 계산, 이렇게 합니다</h2>
         <p>물타기는 보유 중인 코인 가격이 떨어졌을 때 <b>더 낮은 가격에 추가로 매수해서 평균 매수가(평단)를 낮추는 것</b>을 말합니다. 평단이 내려가면 본전까지 필요한 상승률이 줄어들지만, 그만큼 투자금과 위험도 함께 커집니다. 그래서 추가 매수 전에 새 평단이 정확히 얼마가 되는지 먼저 계산하는 것이 중요합니다.</p>
@@ -546,7 +577,7 @@
         </div>
 
         <h3>목표 평단 역산</h3>
-        <p>반대로 &ldquo;평단을 얼마까지 낮추고 싶은지&rdquo;를 정하면 필요한 추가 매수 수량을 거꾸로 계산할 수 있습니다. 위의 <b>목표 평단 역산</b>에 목표 평단을 넣으면 지금 가격 기준으로 더 사야 할 수량과 금액을 알려줍니다. 단, 목표 평단이 현재 매수가보다 낮으면 아무리 많이 사도 도달할 수 없으므로 계산기가 그 경우를 안내합니다. 목표에 가까울수록 필요한 금액이 급격히 커지니, 역산 결과 금액이 감당 가능한 범위인지 꼭 확인하세요.</p>
+        <p>반대로 &ldquo;평단을 얼마까지 낮추고 싶은지&rdquo;를 정하면 필요한 추가 매수 수량을 거꾸로 계산할 수 있습니다. 위 계산기는 내 평단만 넣으면 평단 -10%부터 -50%까지, 구간별로 지금 가격 기준 더 사야 할 수량과 금액을 자동으로 보여줍니다. 단, 목표 평단이 현재 매수가보다 낮으면 아무리 많이 사도 도달할 수 없으므로 계산기가 그 경우를 안내합니다. 목표에 가까울수록 필요한 금액이 급격히 커지니, 역산 결과 금액이 감당 가능한 범위인지 꼭 확인하세요.</p>
 
         <h3>자주 묻는 질문</h3>
         <div class="faq-item">
@@ -582,6 +613,23 @@
           return sign + Math.abs(n).toLocaleString("ko-KR", { minimumFractionDigits: digits, maximumFractionDigits: digits });
         }
         function fmtWon(n) { return fmt(Math.round(n)) + "원"; }
+        function fmtQty(n) {
+          var digits = n < 0.01 ? 6 : n < 1 ? 4 : 2;
+          var str = fmt(n, digits);
+          if (str.indexOf(".") !== -1) str = str.replace(/0+$/, "").replace(/\.$/, "");
+          return str;
+        }
+        function fmtPrice(n) {
+          var digits = n >= 100 ? 0 : n >= 1 ? 2 : 4;
+          var str = fmt(n, digits);
+          if (str.indexOf(".") !== -1) str = str.replace(/0+$/, "").replace(/\.$/, "");
+          return str;
+        }
+        function fmtMan(n) {
+          if (n >= 100000000) return "약 " + fmt(n / 100000000, 2).replace(/0+$/, "").replace(/\.$/, "") + "억 원";
+          if (n >= 10000) return "약 " + fmt(Math.round(n / 10000)) + "만 원";
+          return "";
+        }
         function parseNum(str) {
           var cleaned = String(str == null ? "" : str).replace(/[^0-9.\-]/g, "");
           var n = parseFloat(cleaned);
@@ -601,68 +649,145 @@
           });
         }
 
-        var ids = ["cur-qty", "cur-avg", "add-price", "add-amount", "add-qty", "now-price", "target-avg", "target-price"];
-        ids.forEach(function (id) { bindNumberInput(el(id), recalc); });
+        var COIN_NAMES = { BTC: "BTC 비트코인", ETH: "ETH 이더리움", XRP: "XRP 리플", SOL: "SOL 솔라나", DOGE: "DOGE 도지", ADA: "ADA 에이다" };
+        var state = { coin: "BTC", price: 0, manual: false, apiFailed: false };
+
+        function currentPrice() {
+          if (state.manual || state.apiFailed) return parseNum(el("manual-price").value);
+          return state.price;
+        }
+
+        function fetchPrice() {
+          if (state.manual) return;
+          var coin = state.coin;
+          fetch("https://api.upbit.com/v1/ticker?markets=KRW-" + coin)
+            .then(function (res) {
+              if (!res.ok) throw new Error("upbit " + res.status);
+              return res.json();
+            })
+            .then(function (data) {
+              if (state.coin !== coin || state.manual) return;
+              var price = data && data[0] && Number(data[0].trade_price);
+              if (!price) throw new Error("no price");
+              state.price = price;
+              state.apiFailed = false;
+              el("manual-price-wrap").classList.remove("show");
+              el("price-value").innerHTML = fmtPrice(price) + " <small>원</small>";
+              var now = new Date();
+              el("price-status").textContent = "업비트 시세 · " + now.toLocaleTimeString("ko-KR") + " 기준 · 15초마다 자동 갱신";
+              el("price-status").className = "p-status";
+              recalc();
+            })
+            .catch(function () {
+              if (state.coin !== coin || state.manual) return;
+              state.apiFailed = true;
+              el("manual-price-wrap").classList.add("show");
+              if (!state.price) el("price-value").textContent = "—";
+              el("price-status").textContent = "시세를 불러오지 못했어요. 아래에 현재 가격을 직접 넣어 주세요.";
+              el("price-status").className = "p-status err";
+              recalc();
+            });
+        }
+
+        function selectCoin(coin) {
+          state.coin = coin;
+          state.manual = coin === "MANUAL";
+          state.apiFailed = false;
+          var btns = el("coin-btns").querySelectorAll(".coin-btn");
+          for (var i = 0; i < btns.length; i++) {
+            btns[i].classList.toggle("active", btns[i].getAttribute("data-coin") === coin);
+          }
+          if (state.manual) {
+            el("price-label").textContent = "현재가 (직접 입력)";
+            el("price-value").textContent = "—";
+            el("price-status").textContent = "아래 칸에 지금 가격을 넣어 주세요.";
+            el("price-status").className = "p-status";
+            el("manual-price-wrap").classList.add("show");
+            recalc();
+          } else {
+            el("price-label").textContent = COIN_NAMES[coin] + " 현재가 (업비트)";
+            el("price-value").textContent = "불러오는 중…";
+            el("price-status").textContent = "15초마다 자동으로 갱신됩니다.";
+            el("price-status").className = "p-status";
+            el("manual-price-wrap").classList.remove("show");
+            state.price = 0;
+            fetchPrice();
+            recalc();
+          }
+        }
+
+        var btns = el("coin-btns").querySelectorAll(".coin-btn");
+        for (var i = 0; i < btns.length; i++) {
+          (function (btn) {
+            btn.addEventListener("click", function () { selectCoin(btn.getAttribute("data-coin")); });
+          })(btns[i]);
+        }
+
+        ["my-avg", "my-qty", "manual-price"].forEach(function (id) { bindNumberInput(el(id), recalc); });
+
+        var GOALS = [
+          { label: "평단 -10%", ratio: 0.9 },
+          { label: "평단 -20%", ratio: 0.8 },
+          { label: "평단 -30%", ratio: 0.7 },
+          { label: "평단 -40%", ratio: 0.6 },
+          { label: "평단 -50%", ratio: 0.5 },
+          { label: "현재가까지", ratio: null }
+        ];
 
         function recalc() {
-          var curQty = parseNum(el("cur-qty").value);
-          var curAvg = parseNum(el("cur-avg").value);
-          var addPrice = parseNum(el("add-price").value);
-          var addAmount = parseNum(el("add-amount").value);
-          var addQty = parseNum(el("add-qty").value);
-          if (addQty <= 0 && addAmount > 0 && addPrice > 0) addQty = addAmount / addPrice;
-          var nowPrice = parseNum(el("now-price").value) || addPrice;
+          var avg = parseNum(el("my-avg").value);
+          var qty = parseNum(el("my-qty").value) || 1;
+          var price = currentPrice();
+          var lossLine = el("loss-line");
+          var list = el("target-list");
 
-          var totalQty = curQty + addQty;
-          var totalInvest = curQty * curAvg + addQty * addPrice;
-          var newAvg = totalQty > 0 ? totalInvest / totalQty : 0;
-
-          el("out-new-avg").textContent = newAvg > 0 ? fmtWon(newAvg) : "—";
-          el("out-avg-change").textContent = (curAvg > 0 && newAvg > 0)
-            ? "기존 평단 " + fmtWon(curAvg) + "에서 " + fmt((newAvg / curAvg - 1) * 100, 1) + "%"
-            : "";
-          el("out-total-qty").textContent = totalQty > 0 ? fmt(totalQty, totalQty % 1 ? 4 : 0) + "개" : "—";
-          el("out-add-qty").textContent = addQty > 0 ? "추가 매수 " + fmt(addQty, addQty % 1 ? 4 : 0) + "개 포함" : "";
-          el("out-total-invest").textContent = totalInvest > 0 ? fmtWon(totalInvest) : "—";
-          el("out-add-amount").textContent = addQty > 0 && addPrice > 0 ? "추가 투입 " + fmtWon(addQty * addPrice) : "";
-
-          var be = el("out-breakeven");
-          if (newAvg > 0 && nowPrice > 0) {
-            var need = (newAvg / nowPrice - 1) * 100;
-            be.textContent = (need > 0 ? "+" : "") + fmt(need, 1) + "%";
-            be.className = "r-value " + (need > 0 ? "neg" : "pos");
-            el("out-breakeven-sub").textContent = need > 0
-              ? "현재가 " + fmtWon(nowPrice) + "에서 평단 " + fmtWon(newAvg) + "까지"
-              : "이미 평단 위입니다. 현재가 " + fmtWon(nowPrice);
-          } else {
-            be.textContent = "—"; be.className = "r-value";
-            el("out-breakeven-sub").textContent = "";
+          if (state.manual || state.apiFailed) {
+            el("price-value").innerHTML = price > 0 ? fmtPrice(price) + " <small>원</small>" : "—";
           }
 
-          /* 목표 평단 역산: 필요수량 = 보유수량 × (현재평단 − 목표평단) ÷ (목표평단 − 매수가) */
-          var targetAvg = parseNum(el("target-avg").value);
-          var targetPrice = parseNum(el("target-price").value) || addPrice;
-          var note = el("target-note");
-          var needQty = 0, valid = false;
-          if (curQty > 0 && curAvg > 0 && targetAvg > 0 && targetPrice > 0) {
-            if (targetAvg >= curAvg) {
-              note.textContent = "목표 평단이 현재 평단보다 높거나 같습니다. 이미 목표를 달성한 상태입니다.";
-            } else if (targetPrice >= targetAvg) {
-              note.textContent = "매수 가격이 목표 평단보다 높거나 같아, 아무리 사도 목표 평단까지 내려가지 않습니다. 매수 가격이 목표 평단보다 낮아야 합니다.";
+          if (avg <= 0) {
+            lossLine.textContent = "내 평단을 넣으면 바로 계산해 드려요.";
+            list.innerHTML = "";
+            return;
+          }
+          if (price <= 0) {
+            lossLine.textContent = "현재 가격을 불러오는 중이에요. 잠시만 기다려 주세요.";
+            list.innerHTML = "";
+            return;
+          }
+
+          var pct = (price / avg - 1) * 100;
+          if (pct >= 0) {
+            lossLine.innerHTML = "지금은 <span class=\"loss-pct pos\">+" + fmt(pct, 1) + "%</span> 수익 중이에요. 평단 " + fmtWon(avg) + " · 현재가 " + fmtWon(price);
+          } else {
+            lossLine.innerHTML = "지금 손실률 <span class=\"loss-pct neg\">" + fmt(pct, 1) + "%</span> · 평단 " + fmtWon(avg) + " · 현재가 " + fmtWon(price) + " · 본전까지 +" + fmt((avg / price - 1) * 100, 1) + "% 필요";
+          }
+
+          var html = "";
+          GOALS.forEach(function (goal) {
+            var target = goal.ratio === null ? price : avg * goal.ratio;
+            var goalHtml = '<div class="t-goal">' + goal.label + "<small>목표 평단 " + fmtWon(target) + "</small></div>";
+            if (price >= avg) {
+              html += '<div class="target-row done">' + goalHtml + '<div class="t-qty">이미 달성했어요</div><div class="t-amount">수익 중이라 물타기가 필요 없어요</div></div>';
+            } else if (target <= price) {
+              var why = goal.ratio === null
+                ? "아무리 사도 평단이 현재가와 같아지지는 않아요"
+                : "현재가가 목표 평단보다 높아서 불가능해요";
+              html += '<div class="target-row impossible">' + goalHtml + '<div class="t-qty">불가능</div><div class="t-amount">' + why + "</div></div>";
             } else {
-              needQty = curQty * (curAvg - targetAvg) / (targetAvg - targetPrice);
-              valid = true;
-              note.textContent = "";
+              var needQty = qty * (avg - target) / (target - price);
+              var needAmount = needQty * price;
+              var man = fmtMan(needAmount);
+              html += '<div class="target-row">' + goalHtml
+                + '<div class="t-qty">' + fmtQty(needQty) + " <small>개 더</small></div>"
+                + '<div class="t-amount">' + fmtWon(needAmount) + (man ? "<small>" + man + "</small>" : "") + "</div></div>";
             }
-          } else {
-            note.textContent = "현재 보유 수량·평단과 목표 평단, 매수 가격을 입력하세요.";
-          }
-          el("out-target-qty").textContent = valid ? fmt(needQty, needQty % 1 ? 2 : 0) + "개" : "—";
-          el("out-target-amount").textContent = valid ? fmtWon(needQty * targetPrice) : "—";
-          el("out-target-sub").textContent = valid
-            ? fmtWon(targetPrice) + "에 사면 평단 " + fmtWon(targetAvg) + " 도달 · 총 투자금 " + fmtWon(curQty * curAvg + needQty * targetPrice)
-            : "";
+          });
+          list.innerHTML = html;
         }
+
+        fetchPrice();
+        setInterval(fetchPrice, 15000);
         recalc();
       })();
     </script>
