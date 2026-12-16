@@ -6,11 +6,11 @@
     <meta name="color-scheme" content="light dark" />
     <link rel="icon" href="data:," />
     <title>수익률 계산기 — 수수료 반영 수익금·본전 회복 상승률 | 호들계산기 hodl.kr</title>
-    <meta name="description" content="무료 코인 수익률 계산기. 매수가·매도가·수량을 넣으면 거래 수수료를 반영한 실제 수익금과 수익률을 계산합니다. 하락 후 본전 회복에 필요한 상승률 표도 함께 제공합니다." />
+    <meta name="description" content="무료 코인 수익률 계산기. 코인을 고르고 내 평단만 넣으면 현재 시세가 자동으로 들어가고, 수수료를 반영한 수익률·수익금과 본전까지 필요한 상승률을 바로 보여줍니다." />
     <meta name="keywords" content="수익률 계산기, 코인 수익률 계산기, 본전 계산기, 수익금 계산, 수수료 계산기" />
     <meta property="og:type" content="website" />
     <meta property="og:title" content="수익률·본전 계산기 — 호들계산기" />
-    <meta property="og:description" content="수수료까지 반영한 진짜 수익률, 하락 후 본전 회복 상승률까지 무료로 계산하세요." />
+    <meta property="og:description" content="내 평단만 넣으면 현재 시세 자동 조회, 수수료 반영 수익률과 본전까지 필요한 상승률을 바로 계산하세요." />
     <link rel="canonical" href="https://hodl.kr/profit.html" />
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
     <style>
@@ -423,6 +423,44 @@
       .faq-item { border-top: 1px solid var(--line); padding: 18px 0 4px; }
       .faq-item h3 { margin: 0 0 8px; font-size: 16.5px; }
       .faq-item h3::before { content: "Q. "; color: var(--accent-ink); font-weight: 800; }
+
+      /* ---------- 단순 수익률 (물타기 계산기와 동일 패턴) ---------- */
+      .coin-btns { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+      .coin-btn {
+        min-height: 48px; padding: 0 18px; border-radius: 999px;
+        border: 1.5px solid var(--line); background: var(--surface);
+        color: var(--ink-2); font-weight: 800; font-size: 16px;
+      }
+      .coin-btn:hover { border-color: var(--accent); color: var(--accent-ink); }
+      .coin-btn.active { background: var(--navy); border-color: var(--navy); color: #fff; }
+      .price-box {
+        background: var(--navy); color: #eef4ff; border-radius: var(--radius);
+        padding: 20px 22px; margin-bottom: 20px;
+      }
+      .price-box .p-label { font-size: 13px; font-weight: 700; color: #9db4d6; }
+      .price-box .p-value { font-size: clamp(30px, 7vw, 40px); font-weight: 800; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; line-height: 1.2; word-break: break-all; }
+      .price-box .p-value small { font-size: 17px; font-weight: 700; color: #9db4d6; }
+      .price-box .p-status { font-size: 13px; color: #9db4d6; margin-top: 4px; word-break: keep-all; }
+      .price-box .p-status.err { color: #ff9d9d; font-weight: 700; }
+      .manual-price { margin-bottom: 20px; display: none; }
+      .manual-price.show { display: block; }
+      .big-field label { font-size: 15px; }
+      .big-field input { min-height: 60px; font-size: 22px; font-weight: 800; border-radius: 14px; }
+      .rate-line {
+        margin: 22px 0 6px; padding: 18px; border-radius: 14px;
+        background: var(--surface-2); font-size: 17px; font-weight: 700; word-break: keep-all;
+      }
+      .rate-line .rate-pct { font-size: clamp(30px, 7vw, 40px); font-weight: 800; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; line-height: 1.2; }
+      .rate-line .neg { color: var(--danger); }
+      .rate-line .pos { color: var(--accent-ink); }
+      .scenario-title { font-size: 16px; font-weight: 800; margin: 24px 0 4px; letter-spacing: -0.01em; }
+      .scenario-sub { font-size: 13px; color: var(--ink-3); margin: 0 0 12px; word-break: keep-all; }
+      table.scenario-table { min-width: 0; font-size: 15px; }
+      table.scenario-table th, table.scenario-table td { padding: 11px 10px; }
+      table.scenario-table tr.current td { background: var(--accent-soft); font-weight: 800; }
+      table.scenario-table tr.current td:first-child { box-shadow: inset 3px 0 0 var(--accent); }
+      .fee-note { margin-top: 14px; font-size: 13px; color: var(--ink-3); word-break: keep-all; }
+      .fee-note b { color: var(--ink-2); }
     </style>
   <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-6487DKXGX7"></script>
@@ -448,71 +486,69 @@
     <main class="wrap">
       <div class="page-hero">
         <h1>수익률·본전 계산기</h1>
-        <p>매수가와 매도가를 넣으면 거래 수수료까지 반영한 실제 수익금과 수익률을 계산합니다. 입력한 숫자는 이 브라우저 안에서만 처리됩니다.</p>
+        <p>코인 고르고 <b>내 평단만 넣으면</b> 현재 시세가 자동으로 들어가고, 수수료까지 반영한 진짜 수익률과 본전까지 필요한 상승률을 바로 보여줍니다.</p>
       </div>
 
       <section class="block" style="padding-top:28px" aria-labelledby="profit-title">
         <h2 id="profit-title" style="position:absolute;left:-9999px">수익률 계산</h2>
         <div class="tool-card" style="margin-top:0">
+          <div class="form-section-title">1. 코인 고르기</div>
+          <div class="coin-btns" id="coin-btns" role="group" aria-label="코인 선택">
+            <button type="button" class="coin-btn active" data-coin="BTC">BTC 비트코인</button>
+            <button type="button" class="coin-btn" data-coin="ETH">ETH 이더리움</button>
+            <button type="button" class="coin-btn" data-coin="XRP">XRP 리플</button>
+            <button type="button" class="coin-btn" data-coin="SOL">SOL 솔라나</button>
+            <button type="button" class="coin-btn" data-coin="DOGE">DOGE 도지</button>
+            <button type="button" class="coin-btn" data-coin="ADA">ADA 에이다</button>
+            <button type="button" class="coin-btn" data-coin="MANUAL">직접 입력</button>
+          </div>
+
+          <div class="price-box" aria-live="polite">
+            <div class="p-label" id="price-label">BTC 현재가 (업비트)</div>
+            <div class="p-value" id="price-value">불러오는 중…</div>
+            <div class="p-status" id="price-status">15초마다 자동으로 갱신됩니다.</div>
+          </div>
+
+          <div class="field manual-price" id="manual-price-wrap">
+            <label for="manual-price">현재 가격 직접 입력</label>
+            <div class="input-wrap"><input id="manual-price" type="text" inputmode="decimal" autocomplete="off" placeholder="0" /><span class="unit">원</span></div>
+          </div>
+
+          <div class="form-section-title">2. 내 평단 넣기</div>
           <div class="form-grid">
-            <div class="field">
-              <label for="buy-price">매수가 (평단)</label>
-              <div class="input-wrap"><input id="buy-price" type="text" inputmode="decimal" autocomplete="off" placeholder="0" value="10,000" /><span class="unit">원</span></div>
+            <div class="field big-field">
+              <label for="my-avg">내 평단 (평균 매수가)</label>
+              <div class="input-wrap"><input id="my-avg" type="text" inputmode="decimal" autocomplete="off" placeholder="0" /><span class="unit">원</span></div>
             </div>
-            <div class="field">
-              <label for="sell-price">매도가 (현재가)</label>
-              <div class="input-wrap"><input id="sell-price" type="text" inputmode="decimal" autocomplete="off" placeholder="0" value="12,000" /><span class="unit">원</span></div>
-            </div>
-            <div class="field">
-              <label for="qty">수량 <span class="opt">(투자금액과 둘 중 하나)</span></label>
-              <div class="input-wrap"><input id="qty" type="text" inputmode="decimal" autocomplete="off" placeholder="0" value="100" /><span class="unit">개</span></div>
-            </div>
-            <div class="field">
-              <label for="invest">투자금액 <span class="opt">(수량과 둘 중 하나)</span></label>
-              <div class="input-wrap"><input id="invest" type="text" inputmode="decimal" autocomplete="off" placeholder="0" /><span class="unit">원</span></div>
-              <div class="hint">수량과 투자금액을 모두 넣으면 수량을 우선합니다.</div>
-            </div>
-            <div class="field">
-              <label for="fee-rate">거래 수수료율 <span class="opt">(매수·매도 각각)</span></label>
-              <div class="input-wrap"><input id="fee-rate" type="text" inputmode="decimal" autocomplete="off" placeholder="0.05" value="0.05" /><span class="unit">%</span></div>
-              <div class="hint">업비트·빗썸 원화마켓 기본 수수료는 0.05%입니다.</div>
+            <div class="field big-field">
+              <label for="my-qty">보유 수량 <span class="opt">(비우면 1개)</span></label>
+              <div class="input-wrap"><input id="my-qty" type="text" inputmode="decimal" autocomplete="off" placeholder="1" value="1" /><span class="unit">개</span></div>
             </div>
           </div>
+
+          <div class="rate-line" id="rate-line" aria-live="polite">내 평단을 넣으면 바로 계산해 드려요.</div>
+
           <div class="result-grid" aria-live="polite">
             <div class="result-box"><div class="r-label">수익금 (수수료 반영)</div><div class="r-value" id="out-profit">—</div><div class="r-sub" id="out-profit-sub"></div></div>
-            <div class="result-box"><div class="r-label">수익률 (수수료 반영)</div><div class="r-value" id="out-rate">—</div><div class="r-sub" id="out-rate-sub"></div></div>
-            <div class="result-box"><div class="r-label">총 매수금액</div><div class="r-value" id="out-buy-total">—</div><div class="r-sub" id="out-buy-sub"></div></div>
-            <div class="result-box"><div class="r-label">총 매도금액</div><div class="r-value" id="out-sell-total">—</div><div class="r-sub" id="out-sell-sub"></div></div>
+            <div class="result-box"><div class="r-label">총 평가금액</div><div class="r-value" id="out-eval">—</div><div class="r-sub" id="out-eval-sub"></div></div>
+            <div class="result-box"><div class="r-label" id="out-be-label">본전까지 필요한 상승률</div><div class="r-value" id="out-breakeven">—</div><div class="r-sub" id="out-breakeven-sub"></div></div>
+            <div class="result-box"><div class="r-label">투자금 (매수 수수료 포함)</div><div class="r-value" id="out-invest">—</div><div class="r-sub" id="out-invest-sub"></div></div>
           </div>
-          <p class="calc-how"><b>계산 방식</b> · 수익금 = 매도금액 × (1 − 수수료율) − 매수금액 × (1 + 수수료율). 세금은 반영하지 않았습니다. 세금이 궁금하면 <a href="/tax.html">코인 세금 계산기</a>를 보세요.</p>
+
+          <div class="scenario-title">가격이 이렇게 움직이면 내 수익률은?</div>
+          <p class="scenario-sub">현재가를 기준으로 한 구간별 예상입니다. 수수료(0.05%)를 반영했습니다.</p>
+          <div class="table-scroll">
+            <table class="profit-table scenario-table" aria-label="가격 구간별 수익률 표">
+              <thead>
+                <tr><th scope="col">구간</th><th scope="col">가격</th><th scope="col">수익률</th><th scope="col">수익금</th></tr>
+              </thead>
+              <tbody id="scenario-body"></tbody>
+            </table>
+          </div>
+          <p class="fee-note"><b>수수료는 업비트 기본 0.05%</b>를 매수·매도에 각각 반영했습니다. 세금은 반영하지 않았으니, 세금이 궁금하면 <a href="/tax.html">코인 세금 계산기</a>를 보세요.</p>
         </div>
         <!-- 광고 슬롯 -->
         <div class="ad-slot" id="ad-slot-profit" aria-hidden="true"></div>
-
-        <div class="tool-card">
-          <h3>하락 후 본전 회복에 필요한 상승률</h3>
-          <p class="tool-desc">떨어진 만큼 오르면 본전이 아닙니다. -50% 하락은 +100% 상승해야 겨우 본전입니다.</p>
-          <div class="table-scroll">
-            <table class="profit-table" style="min-width:420px" aria-label="본전 회복 상승률 표">
-              <thead>
-                <tr><th scope="col">하락률</th><th scope="col">본전 회복 필요 상승률</th><th scope="col">예시 (100만 원 →)</th></tr>
-              </thead>
-              <tbody id="recovery-body"></tbody>
-            </table>
-          </div>
-          <div class="form-grid" style="margin-top:20px">
-            <div class="field">
-              <label for="drop-rate">내 하락률로 계산하기</label>
-              <div class="input-wrap"><input id="drop-rate" type="text" inputmode="decimal" autocomplete="off" placeholder="예: 30" value="30" /><span class="unit">%</span></div>
-              <div class="hint">평단 대비 현재 하락률을 양수로 넣으세요.</div>
-            </div>
-            <div class="result-box" aria-live="polite">
-              <div class="r-label">본전까지 필요한 상승률</div>
-              <div class="r-value" id="out-recovery">—</div>
-              <div class="r-sub" id="out-recovery-sub"></div>
-            </div>
-          </div>
-        </div>
 
         <nav class="other-tools" aria-label="다른 계산기">
           <a href="/average.html">물타기 계산기</a>
@@ -521,10 +557,10 @@
           <a href="/">계산기 모음</a>
         </nav>
       </section>
-    
+
       <article class="guide-content" aria-labelledby="guide-profit-title">
         <h2 id="guide-profit-title">코인 수익률 계산, 수수료까지 반영해야 진짜입니다</h2>
-        <p>수익률은 단순히 매도가를 매수가로 나눈 값이 아닙니다. 매수할 때와 매도할 때 각각 거래 수수료가 붙기 때문에, 가격이 조금 올랐어도 수수료를 빼면 손실인 경우가 있습니다. 위 계산기는 <b>매수·매도 수수료를 모두 반영한 실제 수익금과 수익률</b>을 보여줍니다.</p>
+        <p>수익률은 단순히 매도가를 매수가로 나눈 값이 아닙니다. 매수할 때와 매도할 때 각각 거래 수수료가 붙기 때문에, 가격이 조금 올랐어도 수수료를 빼면 손실인 경우가 있습니다. 위 계산기는 코인을 고르고 내 평단만 넣으면 현재 시세를 자동으로 불러와, <b>매수·매도 수수료를 모두 반영한 실제 수익금과 수익률</b>을 보여줍니다.</p>
 
         <h3>수익률 계산 공식</h3>
         <div class="guide-formula"><span class="f-label">공식</span>수익금 = 매도금액 × (1 − 수수료율) − 매수금액 × (1 + 수수료율)<br />수익률 = 수익금 ÷ (매수금액 × (1 + 수수료율)) × 100</div>
@@ -547,7 +583,7 @@
             </tbody>
           </table>
         </div>
-        <p style="margin-top:14px">계산식은 <b>필요 상승률 = 1 ÷ (1 − 하락률) − 1</b>입니다. -30% 하락이면 1 ÷ 0.7 − 1 = 약 +42.9%가 필요합니다. 위 계산기에서 내 하락률을 직접 넣어 확인할 수도 있습니다.</p>
+        <p style="margin-top:14px">계산식은 <b>필요 상승률 = 1 ÷ (1 − 하락률) − 1</b>입니다. -30% 하락이면 1 ÷ 0.7 − 1 = 약 +42.9%가 필요합니다. 위 계산기는 내 평단과 현재가를 비교해 본전까지 필요한 상승률을 자동으로 보여줍니다.</p>
 
         <h3>자주 묻는 질문</h3>
         <div class="faq-item">
@@ -556,7 +592,7 @@
         </div>
         <div class="faq-item">
           <h3>평단이 여러 번의 매수로 만들어졌으면 어떻게 넣나요?</h3>
-          <p>거래소 화면에 표시되는 평균 매수가(평단)를 매수가 칸에, 총 보유 수량을 수량 칸에 넣으면 됩니다. 매도가는 지금 팔 가격이나 현재가를 넣으면 현재 기준 수익률을 볼 수 있습니다.</p>
+          <p>거래소 화면에 표시되는 평균 매수가(평단)를 내 평단 칸에, 총 보유 수량을 보유 수량 칸에 넣으면 됩니다. 현재가는 자동으로 불러오며, 이미 판 코인이라면 &ldquo;직접 입력&rdquo;을 골라 매도가를 넣으면 그 가격 기준 수익률을 볼 수 있습니다.</p>
         </div>
         <div class="faq-item">
           <h3>-50% 하락 후 +50% 오르면 본전 아닌가요?</h3>
@@ -577,12 +613,22 @@
       (function () {
         "use strict";
 
+        var FEE_RATE = 0.0005; // 업비트 원화마켓 기본 수수료 0.05% (매수·매도 각각)
+
         function fmt(n, digits) {
           digits = digits || 0;
           var sign = n < 0 ? "-" : "";
           return sign + Math.abs(n).toLocaleString("ko-KR", { minimumFractionDigits: digits, maximumFractionDigits: digits });
         }
         function fmtWon(n) { return fmt(Math.round(n)) + "원"; }
+        function fmtSignedWon(n) { return (n > 0 ? "+" : "") + fmtWon(n); }
+        function fmtSignedPct(n, digits) { return (n > 0 ? "+" : "") + fmt(n, digits) + "%"; }
+        function fmtPrice(n) {
+          var digits = n >= 100 ? 0 : n >= 1 ? 2 : 4;
+          var str = fmt(n, digits);
+          if (str.indexOf(".") !== -1) str = str.replace(/0+$/, "").replace(/\.$/, "");
+          return str;
+        }
         function parseNum(str) {
           var cleaned = String(str == null ? "" : str).replace(/[^0-9.\-]/g, "");
           var n = parseFloat(cleaned);
@@ -602,66 +648,184 @@
           });
         }
 
-        ["buy-price", "sell-price", "qty", "invest", "fee-rate", "drop-rate"].forEach(function (id) {
-          bindNumberInput(el(id), recalc);
-        });
+        var COIN_NAMES = { BTC: "BTC 비트코인", ETH: "ETH 이더리움", XRP: "XRP 리플", SOL: "SOL 솔라나", DOGE: "DOGE 도지", ADA: "ADA 에이다" };
+        var state = { coin: "BTC", price: 0, manual: false, apiFailed: false };
 
-        function recalc() {
-          var buy = parseNum(el("buy-price").value);
-          var sell = parseNum(el("sell-price").value);
-          var qty = parseNum(el("qty").value);
-          var invest = parseNum(el("invest").value);
-          if (qty <= 0 && invest > 0 && buy > 0) qty = invest / buy;
-          var feeRate = parseNum(el("fee-rate").value) / 100;
+        function currentPrice() {
+          if (state.manual || state.apiFailed) return parseNum(el("manual-price").value);
+          return state.price;
+        }
 
-          var buyTotal = buy * qty;
-          var sellTotal = sell * qty;
-          var buyFee = buyTotal * feeRate;
-          var sellFee = sellTotal * feeRate;
-          var profit = sellTotal - sellFee - (buyTotal + buyFee);
-          var base = buyTotal + buyFee;
-          var rate = base > 0 ? profit / base * 100 : 0;
-          var grossRate = buy > 0 ? (sell / buy - 1) * 100 : 0;
-          var valid = buy > 0 && sell > 0 && qty > 0;
+        function fetchPrice() {
+          if (state.manual) return;
+          var coin = state.coin;
+          fetch("https://api.upbit.com/v1/ticker?markets=KRW-" + coin)
+            .then(function (res) {
+              if (!res.ok) throw new Error("upbit " + res.status);
+              return res.json();
+            })
+            .then(function (data) {
+              if (state.coin !== coin || state.manual) return;
+              var price = data && data[0] && Number(data[0].trade_price);
+              if (!price) throw new Error("no price");
+              state.price = price;
+              state.apiFailed = false;
+              el("manual-price-wrap").classList.remove("show");
+              el("price-value").innerHTML = fmtPrice(price) + " <small>원</small>";
+              var now = new Date();
+              el("price-status").textContent = "업비트 시세 · " + now.toLocaleTimeString("ko-KR") + " 기준 · 15초마다 자동 갱신";
+              el("price-status").className = "p-status";
+              recalc();
+            })
+            .catch(function () {
+              if (state.coin !== coin || state.manual) return;
+              state.apiFailed = true;
+              el("manual-price-wrap").classList.add("show");
+              if (!state.price) el("price-value").textContent = "—";
+              el("price-status").textContent = "시세를 불러오지 못했어요. 아래에 현재 가격을 직접 넣어 주세요.";
+              el("price-status").className = "p-status err";
+              recalc();
+            });
+        }
 
-          var profitEl = el("out-profit"), rateEl = el("out-rate");
-          profitEl.textContent = valid ? (profit > 0 ? "+" : "") + fmtWon(profit) : "—";
-          profitEl.className = "r-value " + (valid ? (profit > 0 ? "pos" : profit < 0 ? "neg" : "") : "");
-          el("out-profit-sub").textContent = valid ? "수수료 합계 " + fmtWon(buyFee + sellFee) + " 차감" : "";
-          rateEl.textContent = valid ? (rate > 0 ? "+" : "") + fmt(rate, 2) + "%" : "—";
-          rateEl.className = "r-value " + (valid ? (rate > 0 ? "pos" : rate < 0 ? "neg" : "") : "");
-          el("out-rate-sub").textContent = valid ? "수수료 제외 시 " + (grossRate > 0 ? "+" : "") + fmt(grossRate, 2) + "%" : "";
-          el("out-buy-total").textContent = valid ? fmtWon(buyTotal) : "—";
-          el("out-buy-sub").textContent = valid ? fmt(qty, qty % 1 ? 4 : 0) + "개 × " + fmtWon(buy) : "";
-          el("out-sell-total").textContent = valid ? fmtWon(sellTotal) : "—";
-          el("out-sell-sub").textContent = valid ? fmt(qty, qty % 1 ? 4 : 0) + "개 × " + fmtWon(sell) : "";
-
-          var drop = parseNum(el("drop-rate").value);
-          var recEl = el("out-recovery");
-          if (drop > 0 && drop < 100) {
-            var need = drop / (100 - drop) * 100;
-            recEl.textContent = "+" + fmt(need, 1) + "%";
-            el("out-recovery-sub").textContent = "-" + fmt(drop, 1) + "% 하락 후 본전까지";
+        function selectCoin(coin) {
+          state.coin = coin;
+          state.manual = coin === "MANUAL";
+          state.apiFailed = false;
+          var btns = el("coin-btns").querySelectorAll(".coin-btn");
+          for (var i = 0; i < btns.length; i++) {
+            btns[i].classList.toggle("active", btns[i].getAttribute("data-coin") === coin);
+          }
+          if (state.manual) {
+            el("price-label").textContent = "현재가 (직접 입력)";
+            el("price-value").textContent = "—";
+            el("price-status").textContent = "아래 칸에 지금 가격을 넣어 주세요.";
+            el("price-status").className = "p-status";
+            el("manual-price-wrap").classList.add("show");
+            recalc();
           } else {
-            recEl.textContent = "—";
-            el("out-recovery-sub").textContent = drop >= 100 ? "100% 하락은 회복이 불가능합니다." : "";
+            el("price-label").textContent = COIN_NAMES[coin] + " 현재가 (업비트)";
+            el("price-value").textContent = "불러오는 중…";
+            el("price-status").textContent = "15초마다 자동으로 갱신됩니다.";
+            el("price-status").className = "p-status";
+            el("manual-price-wrap").classList.remove("show");
+            state.price = 0;
+            fetchPrice();
+            recalc();
           }
         }
 
-        var drops = [5, 10, 20, 30, 50, 70, 90];
-        var tbody = el("recovery-body");
-        drops.forEach(function (d) {
-          var need = d / (100 - d) * 100;
-          var tr = document.createElement("tr");
-          ["-" + d + "%", "+" + fmt(need, 1) + "%", fmtWon(1000000 * (1 - d / 100)) + "에서 본전 100만 원"].forEach(function (text, i) {
-            var td = document.createElement("td");
-            td.textContent = text;
-            if (i === 0) td.className = "neg";
-            if (i === 1) td.className = "pos";
-            tr.appendChild(td);
+        var btns = el("coin-btns").querySelectorAll(".coin-btn");
+        for (var i = 0; i < btns.length; i++) {
+          (function (btn) {
+            btn.addEventListener("click", function () { selectCoin(btn.getAttribute("data-coin")); });
+          })(btns[i]);
+        }
+
+        ["my-avg", "my-qty", "manual-price"].forEach(function (id) { bindNumberInput(el(id), recalc); });
+
+        // 수수료 반영 손익: 수익금 = 매도금액×(1−수수료율) − 매수금액×(1+수수료율)
+        function calcAt(avg, qty, price) {
+          var buyCost = avg * qty * (1 + FEE_RATE);
+          var profit = price * qty * (1 - FEE_RATE) - buyCost;
+          return { profit: profit, rate: buyCost > 0 ? profit / buyCost * 100 : 0, buyCost: buyCost };
+        }
+
+        var SCENARIOS = [
+          { label: "-50%", ratio: 0.5 },
+          { label: "-30%", ratio: 0.7 },
+          { label: "-20%", ratio: 0.8 },
+          { label: "-10%", ratio: 0.9 },
+          { label: "현재가", ratio: 1, current: true },
+          { label: "+10%", ratio: 1.1 },
+          { label: "+20%", ratio: 1.2 },
+          { label: "+50%", ratio: 1.5 },
+          { label: "+100%", ratio: 2 }
+        ];
+
+        function clearResults(msg) {
+          el("rate-line").textContent = msg;
+          ["out-profit", "out-eval", "out-breakeven", "out-invest"].forEach(function (id) {
+            el(id).textContent = "—";
+            el(id).className = "r-value";
           });
-          tbody.appendChild(tr);
-        });
+          ["out-profit-sub", "out-eval-sub", "out-breakeven-sub", "out-invest-sub"].forEach(function (id) {
+            el(id).textContent = "";
+          });
+          el("out-be-label").textContent = "본전까지 필요한 상승률";
+          el("scenario-body").innerHTML = "";
+        }
+
+        function recalc() {
+          var avg = parseNum(el("my-avg").value);
+          var qty = parseNum(el("my-qty").value) || 1;
+          var price = currentPrice();
+
+          if (state.manual || state.apiFailed) {
+            el("price-value").innerHTML = price > 0 ? fmtPrice(price) + " <small>원</small>" : "—";
+          }
+
+          if (avg <= 0) {
+            clearResults("내 평단을 넣으면 바로 계산해 드려요.");
+            return;
+          }
+          if (price <= 0) {
+            clearResults(state.manual || state.apiFailed
+              ? "현재 가격을 넣어 주세요."
+              : "현재 가격을 불러오는 중이에요. 잠시만 기다려 주세요.");
+            return;
+          }
+
+          var now = calcAt(avg, qty, price);
+          var cls = now.profit > 0 ? "pos" : now.profit < 0 ? "neg" : "";
+          var word = now.profit > 0 ? "수익 중이에요" : now.profit < 0 ? "손실 중이에요" : "본전이에요";
+          el("rate-line").innerHTML = "지금 수익률 <span class=\"rate-pct " + cls + "\">" + fmtSignedPct(now.rate, 2) + "</span> " + word
+            + " · 평단 " + fmtWon(avg) + " · 현재가 " + fmtWon(price);
+
+          var profitEl = el("out-profit");
+          profitEl.textContent = fmtSignedWon(now.profit);
+          profitEl.className = "r-value " + cls;
+          el("out-profit-sub").textContent = "수수료 합계 " + fmtWon((avg + price) * qty * FEE_RATE) + " 차감";
+
+          el("out-eval").textContent = fmtWon(price * qty);
+          el("out-eval").className = "r-value";
+          el("out-eval-sub").textContent = "지금 팔면 수수료 빼고 " + fmtWon(price * qty * (1 - FEE_RATE));
+
+          // 본전 가격: 매도 수수료까지 빼고 투자금과 같아지는 가격
+          var bePrice = avg * (1 + FEE_RATE) / (1 - FEE_RATE);
+          var beEl = el("out-breakeven");
+          if (now.profit < 0) {
+            el("out-be-label").textContent = "본전까지 필요한 상승률";
+            beEl.textContent = fmtSignedPct((bePrice / price - 1) * 100, 2);
+            beEl.className = "r-value neg";
+            el("out-breakeven-sub").textContent = "본전 가격 " + fmtWon(bePrice);
+          } else {
+            el("out-be-label").textContent = "본전 대비 여유";
+            beEl.textContent = fmtSignedPct((price / bePrice - 1) * 100, 2);
+            beEl.className = "r-value pos";
+            el("out-breakeven-sub").textContent = "본전 가격 " + fmtWon(bePrice) + " · " + fmt((1 - bePrice / price) * 100, 1) + "% 떨어져도 본전";
+          }
+
+          el("out-invest").textContent = fmtWon(now.buyCost);
+          el("out-invest").className = "r-value";
+          el("out-invest-sub").textContent = "매수금액 " + fmtWon(avg * qty) + " + 수수료 " + fmtWon(avg * qty * FEE_RATE);
+
+          var html = "";
+          SCENARIOS.forEach(function (sc) {
+            var p = price * sc.ratio;
+            var r = calcAt(avg, qty, p);
+            var rCls = r.profit > 0 ? "pos" : r.profit < 0 ? "neg" : "";
+            html += "<tr" + (sc.current ? " class=\"current\"" : "") + ">"
+              + "<td>" + sc.label + "</td>"
+              + "<td>" + fmtWon(p) + "</td>"
+              + "<td class=\"" + rCls + "\">" + fmtSignedPct(r.rate, 2) + "</td>"
+              + "<td class=\"" + rCls + "\">" + fmtSignedWon(r.profit) + "</td></tr>";
+          });
+          el("scenario-body").innerHTML = html;
+        }
+
+        fetchPrice();
+        setInterval(fetchPrice, 15000);
         recalc();
       })();
     </script>
